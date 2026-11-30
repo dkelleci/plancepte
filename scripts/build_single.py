@@ -1,6 +1,6 @@
 """Tek dosyalık deneme sürümü (önizleme): CSS, motor, uygulama ve veri tek HTML'e gömülür."""
 import json, re, sys
-r = lambda f: open('public/' + f, encoding='utf-8').read()
+r = lambda f: open('docs/' + f, encoding='utf-8').read()
 engine = re.sub(r'^export ', '', r('engine.js'), flags=re.M)
 app = r('app.js').replace("import { dagit, tarihCoz } from './engine.js';\n", '')
 muf, tak = r('data/mufredat.json'), r('data/takvim-2026-2027.json')

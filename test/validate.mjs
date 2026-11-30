@@ -1,7 +1,7 @@
 // Dağıtım motoru çıktısını MEB Excel'indeki haftalık dağılımla hücre hücre karşılaştırır.
 import { readFileSync } from 'node:fs';
-import { dagit } from '../public/engine.js';
-const oku = (f) => JSON.parse(readFileSync(new URL('../public/data/' + f, import.meta.url)));
+import { dagit } from '../docs/engine.js';
+const oku = (f) => JSON.parse(readFileSync(new URL('../docs/data/' + f, import.meta.url)));
 const muf = oku('mufredat.json').siniflar, ex = oku('excel-haftalar.json'), takvim = oku('takvim-2026-2027.json');
 let hata = 0;
 for (const sinif of Object.keys(muf)) {
