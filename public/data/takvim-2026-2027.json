@@ -1,0 +1,92 @@
+{
+ "sezon": "2026-2027",
+ "baslangic": "2026-09-14",
+ "bitis": "2027-06-25",
+ "tatiller": [
+  {
+   "ad": "1. Dönem Ara Tatili",
+   "tur": "ara-tatil",
+   "bas": "2026-11-16",
+   "bit": "2026-11-20"
+  },
+  {
+   "ad": "Yarıyıl Tatili",
+   "tur": "yariyil",
+   "bas": "2027-01-25",
+   "bit": "2027-02-05"
+  },
+  {
+   "ad": "2. Dönem Ara Tatili",
+   "tur": "ara-tatil",
+   "bas": "2027-03-08",
+   "bit": "2027-03-12"
+  }
+ ],
+ "rezerve": [
+  {
+   "tur": "OTP",
+   "konum": "yariyil-oncesi",
+   "saat": 6
+  },
+  {
+   "tur": "OTP",
+   "konum": "son-1",
+   "saat": 4
+  },
+  {
+   "tur": "SOSYAL",
+   "konum": "son",
+   "saat": 6
+  }
+ ],
+ "belirliGunler": [
+  {
+   "hafta": "2026-09-14",
+   "ad": "15 Temmuz Demokrasi ve Millî Birlik Günü"
+  },
+  {
+   "hafta": "2026-10-26",
+   "ad": "Cumhuriyet Bayramı (29 Ekim)"
+  },
+  {
+   "hafta": "2026-11-09",
+   "ad": "Atatürk Haftası (10-16 Kasım)"
+  },
+  {
+   "hafta": "2026-11-23",
+   "ad": "Öğretmenler Günü (24 Kasım)"
+  },
+  {
+   "hafta": "2026-11-30",
+   "ad": "Dünya Engelliler Günü (3 Aralık)"
+  },
+  {
+   "hafta": "2027-03-01",
+   "ad": "İstiklâl Marşı'nın Kabulü ve Mehmet Akif Ersoy'u Anma Günü (12 Mart)"
+  },
+  {
+   "hafta": "2027-03-15",
+   "ad": "Türk Dünyası ve Toplulukları Haftası (16-22 Mart)"
+  },
+  {
+   "hafta": "2027-03-15",
+   "ad": "Çanakkale Zaferi ve Şehitleri Anma Günü (18 Mart)"
+  },
+  {
+   "hafta": "2027-04-19",
+   "ad": "Ulusal Egemenlik Çocuk Bayramı (23 Nisan)"
+  },
+  {
+   "hafta": "2027-04-26",
+   "ad": "Kût'ül Amâre Zaferi (29 Nisan)"
+  },
+  {
+   "hafta": "2027-05-17",
+   "ad": "Atatürkü Anma ve Gençlik ve Spor Bayramı (19 Mayıs)"
+  },
+  {
+   "hafta": "2027-05-24",
+   "ad": "İstanbulu'un Fethi (29 Mayıs)"
+  }
+ ]
+}

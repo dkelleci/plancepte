@@ -1,0 +1,2039 @@
+{
+ "9": {
+  "haftalar": [
+   {
+    "no": 1,
+    "tarih": "14-18 Eylül",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.1.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "15 Temmuz Demokrasi ve Millî Birlik Günü"
+   },
+   {
+    "no": 2,
+    "tarih": "21-25 Eylül",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.1.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 3,
+    "tarih": "28 Eylül-2 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.1.1",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "9.1.2",
+      "saat": 4
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 4,
+    "tarih": "5-9 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.1.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 5,
+    "tarih": "12-16 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.1.3",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 6,
+    "tarih": "19-23 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.1.4",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 7,
+    "tarih": "26-30 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.1.4",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "9.2.1",
+      "saat": 4
+     }
+    ],
+    "belirliGun": "Cumhuriyet Bayramı (29 Ekim)"
+   },
+   {
+    "no": 8,
+    "tarih": "2-6 Kasım",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 9,
+    "tarih": "9-13 Kasım",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Atatürk Haftası (10-16 Kasım)"
+   },
+   {
+    "no": 10,
+    "tarih": "23-27 Kasım",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.2.1",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "9.2.2",
+      "saat": 4
+     }
+    ],
+    "belirliGun": "Öğretmenler Günü (24 Kasım)"
+   },
+   {
+    "no": 11,
+    "tarih": "30 Kasım-4 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.2.2",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "9.2.3",
+      "saat": 2
+     }
+    ],
+    "belirliGun": "Dünya Engelliler Günü (3 Aralık)"
+   },
+   {
+    "no": 12,
+    "tarih": "7-11 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.2.3",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 13,
+    "tarih": "14-18 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.2.3",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "9.3.1",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 14,
+    "tarih": "21-25 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.3.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 15,
+    "tarih": "28 Aralık -1 Ocak",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.3.1",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "9.4.1",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 16,
+    "tarih": "4-8 Ocak",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.4.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 17,
+    "tarih": "11-15 Ocak",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.4.1",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "9.4.2",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 18,
+    "tarih": "18-22 Ocak",
+    "parcalar": [
+     {
+      "tur": "OTP",
+      "saat": 0
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 19,
+    "tarih": "8-12 Şubat",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.4.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 20,
+    "tarih": "15-19 Şubat",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.4.3",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "9.4.4",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 21,
+    "tarih": "22-26 Şubat",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.4.4",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "9.4.5",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 22,
+    "tarih": "1-5 Mart",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.4.5",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "9.5.1",
+      "saat": 2
+     }
+    ],
+    "belirliGun": "İstiklâl Marşı'nın Kabulü ve Mehmet Akif Ersoy'u Anma Günü (12 Mart)"
+   },
+   {
+    "no": 23,
+    "tarih": "15-19 Mart",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.5.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Türk Dünyası ve Toplulukları Haftası (16-22 Mart)\n\n\n\n Çanakkale Zaferi ve Şehitleri Anma Günü (18 Mart)"
+   },
+   {
+    "no": 24,
+    "tarih": "22-26 Mart",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.5.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 25,
+    "tarih": "29 Mart-2 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.5.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 26,
+    "tarih": "5-9 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.5.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 27,
+    "tarih": "12-16 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.5.3",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "9.6.1",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 28,
+    "tarih": "19-23 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.6.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Ulusal Egemenlik Çocuk Bayramı (23 Nisan)"
+   },
+   {
+    "no": 29,
+    "tarih": "26-30 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.6.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Kût'ül Amâre Zaferi (29 Nisan)"
+   },
+   {
+    "no": 30,
+    "tarih": "3-7 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.6.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 31,
+    "tarih": "10-14 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.6.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 32,
+    "tarih": "17-21 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.6.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Atatürkü Anma ve Gençlik ve Spor Bayramı  (19 Mayıs)"
+   },
+   {
+    "no": 33,
+    "tarih": "24-28 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.6.2",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "9.7.1",
+      "saat": 4
+     }
+    ],
+    "belirliGun": "İstanbulu'un Fethi (29 Mayıs)"
+   },
+   {
+    "no": 34,
+    "tarih": "31 Mayıs-4 Haziran",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.7.1",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "9.7.2",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 35,
+    "tarih": "7-11 Haziran",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.7.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 36,
+    "tarih": "14-18 Haziran",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "9.7.2",
+      "saat": 2
+     },
+     {
+      "tur": "OTP",
+      "saat": 0
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 37,
+    "tarih": "21-25 Haziran",
+    "parcalar": [
+     {
+      "tur": "SOSYAL",
+      "saat": 0
+     }
+    ],
+    "belirliGun": ""
+   }
+  ],
+  "tatiller": [
+   "1.  DÖNEM ARA TATİLİ: 16 - 20 Kasım 2026",
+   "YARIYIL TATİLİ: 25 Ocak - 5 Şubat 2027",
+   "2.  DÖNEM ARA TATİLİ: 8-12 Mart 2027"
+  ]
+ },
+ "10": {
+  "haftalar": [
+   {
+    "no": 1,
+    "tarih": "14-18 Eylül",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.1.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "15 Temmuz Demokrasi ve Millî Birlik Günü"
+   },
+   {
+    "no": 2,
+    "tarih": "21-25 Eylül",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.1.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 3,
+    "tarih": "28 Eylül-2 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.1.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 4,
+    "tarih": "5-9 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.1.2",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "10.1.3",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 5,
+    "tarih": "12-16 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.1.3",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 6,
+    "tarih": "19-23 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.1.4",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 7,
+    "tarih": "26-30 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Cumhuriyet Bayramı (29 Ekim)"
+   },
+   {
+    "no": 8,
+    "tarih": "2-6 Kasım",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 9,
+    "tarih": "9-13 Kasım",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Atatürk Haftası (10-16 Kasım)"
+   },
+   {
+    "no": 10,
+    "tarih": "23-27 Kasım",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.2.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Öğretmenler Günü (24 Kasım)"
+   },
+   {
+    "no": 11,
+    "tarih": "30 Kasım-4 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.3.1",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "10.3.2",
+      "saat": 2
+     }
+    ],
+    "belirliGun": "Dünya Engelliler Günü (3 Aralık)"
+   },
+   {
+    "no": 12,
+    "tarih": "7-11 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.3.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 13,
+    "tarih": "14-18 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.3.3",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 14,
+    "tarih": "21-25 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.3.3",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "10.4.1",
+      "saat": 4
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 15,
+    "tarih": "28 Aralık -1 Ocak",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.4.1",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "10.4.2",
+      "saat": 4
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 16,
+    "tarih": "4-8 Ocak",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.4.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 17,
+    "tarih": "11-15 Ocak",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.4.2",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "10.4.3",
+      "saat": 4
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 18,
+    "tarih": "18-22 Ocak",
+    "parcalar": [
+     {
+      "tur": "OTP",
+      "saat": 0
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 19,
+    "tarih": "8-12 Şubat",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.4.3",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "10.4.4",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 20,
+    "tarih": "15-19 Şubat",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.4.4",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 21,
+    "tarih": "22-26 Şubat",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.4.5",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 22,
+    "tarih": "1-5 Mart",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.4.5",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "İstiklâl Marşı'nın Kabulü ve Mehmet Akif Ersoy'u Anma Günü (12 Mart)"
+   },
+   {
+    "no": 23,
+    "tarih": "15-19 Mart",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.4.6",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Türk Dünyası ve Toplulukları Haftası (16-22 Mart)\n\n\n\n Çanakkale Zaferi ve Şehitleri Anma Günü (18 Mart)"
+   },
+   {
+    "no": 24,
+    "tarih": "22-26 Mart",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.4.6",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 25,
+    "tarih": "29 Mart-2 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.5.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 26,
+    "tarih": "5-9 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.5.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 27,
+    "tarih": "12-16 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.5.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 28,
+    "tarih": "19-23 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.5.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Ulusal Egemenlik Çocuk Bayramı (23 Nisan)"
+   },
+   {
+    "no": 29,
+    "tarih": "26-30 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.5.2",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "10.6.1",
+      "saat": 2
+     }
+    ],
+    "belirliGun": "Kût'ül Amâre Zaferi (29 Nisan)"
+   },
+   {
+    "no": 30,
+    "tarih": "3-7 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.6.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 31,
+    "tarih": "10-14 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.6.1",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "10.6.2",
+      "saat": 4
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 32,
+    "tarih": "17-21 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.6.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Atatürkü Anma ve Gençlik ve Spor Bayramı  (19 Mayıs)"
+   },
+   {
+    "no": 33,
+    "tarih": "24-28 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.6.2",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "10.7.1",
+      "saat": 4
+     }
+    ],
+    "belirliGun": "İstanbulu'un Fethi (29 Mayıs)"
+   },
+   {
+    "no": 34,
+    "tarih": "31 Mayıs-4 Haziran",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.7.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 35,
+    "tarih": "7-11 Haziran",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.7.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 36,
+    "tarih": "14-18 Haziran",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "10.7.2",
+      "saat": 2
+     },
+     {
+      "tur": "OTP",
+      "saat": 0
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 37,
+    "tarih": "21-25 Haziran",
+    "parcalar": [
+     {
+      "tur": "SOSYAL",
+      "saat": 0
+     }
+    ],
+    "belirliGun": ""
+   }
+  ],
+  "tatiller": [
+   "1.  DÖNEM ARA TATİLİ: 16 - 20 Kasım 2026",
+   "YARIYIL TATİLİ: 25 Ocak - 5 Şubat 2027",
+   "2.  DÖNEM ARA TATİLİ: 8-12 Mart 2027"
+  ]
+ },
+ "11": {
+  "haftalar": [
+   {
+    "no": 1,
+    "tarih": "14-18 Eylül",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.1.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "15 Temmuz Demokrasi ve Millî Birlik Günü"
+   },
+   {
+    "no": 2,
+    "tarih": "21-25 Eylül",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.1.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 3,
+    "tarih": "28 Eylül-2 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.1.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 4,
+    "tarih": "5-9 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.1.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 5,
+    "tarih": "12-16 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 6,
+    "tarih": "19-23 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 7,
+    "tarih": "26-30 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Cumhuriyet Bayramı (29 Ekim)"
+   },
+   {
+    "no": 8,
+    "tarih": "2-6 Kasım",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 9,
+    "tarih": "9-13 Kasım",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Atatürk Haftası (10-16 Kasım)"
+   },
+   {
+    "no": 10,
+    "tarih": "23-27 Kasım",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.2.2",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.2.3",
+      "saat": 2
+     }
+    ],
+    "belirliGun": "Öğretmenler Günü (24 Kasım)"
+   },
+   {
+    "no": 11,
+    "tarih": "30 Kasım-4 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.2.3",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.2.4",
+      "saat": 4
+     }
+    ],
+    "belirliGun": "Dünya Engelliler Günü (3 Aralık)"
+   },
+   {
+    "no": 12,
+    "tarih": "7-11 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.2.4",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 13,
+    "tarih": "14-18 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.2.4",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 14,
+    "tarih": "21-25 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.2.5",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 15,
+    "tarih": "28 Aralık -1 Ocak",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.2.5",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.1",
+      "saat": 4
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 16,
+    "tarih": "4-8 Ocak",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 17,
+    "tarih": "11-15 Ocak",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 18,
+    "tarih": "18-22 Ocak",
+    "parcalar": [
+     {
+      "tur": "OTP",
+      "saat": 0
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 19,
+    "tarih": "8-12 Şubat",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 20,
+    "tarih": "15-19 Şubat",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 21,
+    "tarih": "22-26 Şubat",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 22,
+    "tarih": "1-5 Mart",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "İstiklâl Marşı'nın Kabulü ve Mehmet Akif Ersoy'u Anma Günü (12 Mart)"
+   },
+   {
+    "no": 23,
+    "tarih": "15-19 Mart",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.2",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.3",
+      "saat": 4
+     }
+    ],
+    "belirliGun": "Türk Dünyası ve Toplulukları Haftası (16-22 Mart)\n\n\n\n Çanakkale Zaferi ve Şehitleri Anma Günü (18 Mart)"
+   },
+   {
+    "no": 24,
+    "tarih": "22-26 Mart",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.3",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 25,
+    "tarih": "29 Mart-2 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.4",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 26,
+    "tarih": "5-9 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.5",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 27,
+    "tarih": "12-16 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.5",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 28,
+    "tarih": "19-23 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.5",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Ulusal Egemenlik Çocuk Bayramı (23 Nisan)"
+   },
+   {
+    "no": 29,
+    "tarih": "26-30 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.6",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Kût'ül Amâre Zaferi (29 Nisan)"
+   },
+   {
+    "no": 30,
+    "tarih": "3-7 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.6",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.7",
+      "saat": 4
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 31,
+    "tarih": "10-14 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.7",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 32,
+    "tarih": "17-21 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.7",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Atatürkü Anma ve Gençlik ve Spor Bayramı  (19 Mayıs)"
+   },
+   {
+    "no": 33,
+    "tarih": "24-28 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.7",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "İstanbulu'un Fethi (29 Mayıs)"
+   },
+   {
+    "no": 34,
+    "tarih": "31 Mayıs-4 Haziran",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.7",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.8",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 35,
+    "tarih": "7-11 Haziran",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.8",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 36,
+    "tarih": "14-18 Haziran",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "MAT.11.3.8",
+      "saat": 2
+     },
+     {
+      "tur": "OTP",
+      "saat": 0
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 37,
+    "tarih": "21-25 Haziran",
+    "parcalar": [
+     {
+      "tur": "SOSYAL",
+      "saat": 0
+     }
+    ],
+    "belirliGun": ""
+   }
+  ],
+  "tatiller": [
+   "1.  DÖNEM ARA TATİLİ: 16 - 20 Kasım 2026",
+   "YARIYIL TATİLİ: 25 Ocak - 5 Şubat 2027",
+   "2.  DÖNEM ARA TATİLİ: 8-12 Mart 2027"
+  ]
+ },
+ "12": {
+  "haftalar": [
+   {
+    "no": 1,
+    "tarih": "14-18 Eylül",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.1.1.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "15 Temmuz Demokrasi ve Millî Birlik Günü"
+   },
+   {
+    "no": 2,
+    "tarih": "21-25 Eylül",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.1.1.1",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.1.2.1",
+      "saat": 4
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 3,
+    "tarih": "28 Eylül-2 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.1.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 4,
+    "tarih": "5-9 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.1.2.2",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.1.2.3",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 5,
+    "tarih": "12-16 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.1.2.3",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.1.3.1",
+      "saat": 4
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 6,
+    "tarih": "19-23 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.1.3.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 7,
+    "tarih": "26-30 Ekim",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.2.1.1",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.2.1.2",
+      "saat": 2
+     }
+    ],
+    "belirliGun": "Cumhuriyet Bayramı (29 Ekim)"
+   },
+   {
+    "no": 8,
+    "tarih": "2-6 Kasım",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.2.1.2",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.2.1.3",
+      "saat": 4
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 9,
+    "tarih": "9-13 Kasım",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.2.1.4",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Atatürk Haftası (10-16 Kasım)"
+   },
+   {
+    "no": 10,
+    "tarih": "23-27 Kasım",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.3.1.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Öğretmenler Günü (24 Kasım)"
+   },
+   {
+    "no": 11,
+    "tarih": "30 Kasım-4 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.3.1.1",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.3.1.2",
+      "saat": 2
+     }
+    ],
+    "belirliGun": "Dünya Engelliler Günü (3 Aralık)"
+   },
+   {
+    "no": 12,
+    "tarih": "7-11 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.3.1.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 13,
+    "tarih": "14-18 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.3.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 14,
+    "tarih": "21-25 Aralık",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.3.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 15,
+    "tarih": "28 Aralık -1 Ocak",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.3.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 16,
+    "tarih": "4-8 Ocak",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.4.1.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 17,
+    "tarih": "11-15 Ocak",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.4.1.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 18,
+    "tarih": "18-22 Ocak",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.4.1.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 19,
+    "tarih": "8-12 Şubat",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.5.1.1",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.5.1.2",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 20,
+    "tarih": "15-19 Şubat",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.5.1.3",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.5.2.1",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 21,
+    "tarih": "22-26 Şubat",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.5.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 22,
+    "tarih": "1-5 Mart",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.5.2.2",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.5.2.3",
+      "saat": 2
+     }
+    ],
+    "belirliGun": "İstiklâl Marşı'nın Kabulü ve Mehmet Akif Ersoy'u Anma Günü (12 Mart)"
+   },
+   {
+    "no": 23,
+    "tarih": "15-19 Mart",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.5.2.4",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.5.3.1",
+      "saat": 2
+     }
+    ],
+    "belirliGun": "Türk Dünyası ve Toplulukları Haftası (16-22 Mart)\n\n\n\n Çanakkale Zaferi ve Şehitleri Anma Günü (18 Mart)"
+   },
+   {
+    "no": 24,
+    "tarih": "22-26 Mart",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.5.3.1",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.5.3.2",
+      "saat": 4
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 25,
+    "tarih": "29 Mart-2 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.5.3.3",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.5.3.4",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 26,
+    "tarih": "5-9 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.5.3.4",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.6.1.1",
+      "saat": 2
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 27,
+    "tarih": "12-16 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.6.1.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 28,
+    "tarih": "19-23 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.6.1.1",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.6.1.2",
+      "saat": 4
+     }
+    ],
+    "belirliGun": "Ulusal Egemenlik Çocuk Bayramı (23 Nisan)"
+   },
+   {
+    "no": 29,
+    "tarih": "26-30 Nisan",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.6.1.2",
+      "saat": 2
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.6.2.1",
+      "saat": 4
+     }
+    ],
+    "belirliGun": "Kût'ül Amâre Zaferi (29 Nisan)"
+   },
+   {
+    "no": 30,
+    "tarih": "3-7 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.6.2.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 31,
+    "tarih": "10-14 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.6.2.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 32,
+    "tarih": "17-21 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.6.2.3",
+      "saat": 6
+     }
+    ],
+    "belirliGun": "Atatürkü Anma ve Gençlik ve Spor Bayramı  (19 Mayıs)"
+   },
+   {
+    "no": 33,
+    "tarih": "24-28 Mayıs",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.6.2.4",
+      "saat": 4
+     },
+     {
+      "tur": "KAZANIM",
+      "kod": "12.7.1.1",
+      "saat": 2
+     }
+    ],
+    "belirliGun": "İstanbulu'un Fethi (29 Mayıs)"
+   },
+   {
+    "no": 34,
+    "tarih": "31 Mayıs-4 Haziran",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.7.1.1",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 35,
+    "tarih": "7-11 Haziran",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.7.1.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 36,
+    "tarih": "14-18 Haziran",
+    "parcalar": [
+     {
+      "tur": "KAZANIM",
+      "kod": "12.7.1.2",
+      "saat": 6
+     }
+    ],
+    "belirliGun": ""
+   },
+   {
+    "no": 37,
+    "tarih": "21-25 Haziran",
+    "parcalar": [
+     {
+      "tur": "SOSYAL",
+      "saat": 0
+     }
+    ],
+    "belirliGun": ""
+   }
+  ],
+  "tatiller": [
+   "1.  DÖNEM ARA TATİLİ: 16 - 20 Kasım 2026",
+   "YARIYIL TATİLİ: 25 Ocak - 5 Şubat 2027",
+   "2.  DÖNEM ARA TATİLİ: 8-12 Mart 2027"
+  ]
+ }
+}
