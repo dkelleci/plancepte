@@ -4,7 +4,7 @@
   --golge:0 1px 3px rgba(20,60,35,.10),0 4px 14px rgba(20,60,35,.06);
 }
 @media (prefers-color-scheme:dark){
-  :root{ --bg:#101612; --kart:#18211b; --yazi:#e7efe9; --soluk:#93a498; --cizgi:#27342b;
+  :root:not([data-theme="light"]){ --bg:#101612; --kart:#18211b; --yazi:#e7efe9; --soluk:#93a498; --cizgi:#27342b;
     --yesil:#4cc27f; --yesil-koyu:#7ad8a2; --yesil-acik:#1d3326; --uyari:#f0b35a; --uyari-bg:#33290f; --golge:none; }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}

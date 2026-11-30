@@ -6,9 +6,7 @@ app = r('app.js').replace("import { dagit, tarihCoz } from './engine.js';\n", ''
 muf, tak = r('data/mufredat.json'), r('data/takvim-2026-2027.json')
 app = re.sub(r"\[M, T\] = await Promise\.all\(.*?\)\);", "[M, T] = [JSON.parse(MUF), JSON.parse(TAK)];", app, flags=re.S)
 app = app.replace("if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});", '')
-html = r('index.html')
-html = re.sub(r'<link rel="(manifest|icon)"[^>]*>\n', '', html)
-html = html.replace('<link rel="stylesheet" href="style.css">', '<style>' + r('style.css') + '</style>')
+html = '<title>Plan Cepte</title>\n<style>' + r('style.css') + '</style>\n<div id="app"></div>\n<script type="module" src="app.js"></script>'
 js = f"const MUF = {json.dumps(muf)};\nconst TAK = {json.dumps(tak)};\n" + engine + '\n' + app
 html = html.replace('<script type="module" src="app.js"></script>', '<script type="module">\n' + js.replace('</script', '<\\/script') + '\n</script>')
 open(sys.argv[1], 'w', encoding='utf-8').write(html)

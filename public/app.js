@@ -27,14 +27,15 @@ const bugunHaftasi = (s) => {
 const tamamSayisi = (s) => Object.values(durum.tamam[s] || {}).filter(Boolean).length;
 
 // ---------- yönlendirme ----------
-const rota = () => (location.hash.replace(/^#\/?/, '') || '');
+const rota = () => location.hash.replace(/^#\/?/, '');
 window.addEventListener('hashchange', cizim);
-function git(r) { location.hash = '#/' + r; }
+function git(r) { location.hash = r ? '#' + r : ''; }
 
 function cizim() {
   const r = rota();
   if (r === 'ayarlar') return ayarlarEkrani();
-  if (SINIFLAR.includes(r)) return haftaEkrani(r);
+  const m = /^s(\d+)$/.exec(r);
+  if (m && SINIFLAR.includes(m[1])) return haftaEkrani(m[1]);
   return secimEkrani();
 }
 
@@ -51,7 +52,7 @@ function secimEkrani() {
         <span class="metin"><b>${s}. Sınıf Matematik${durum.favori === s ? ' ★' : ''}</b><small>${hn}. Hafta · ${esc(alt)}</small></span><span class="git">›</span></button>`;
     }).join('')}
     <button class="altlink" id="ayar">Ayarlar ve sezon bilgisi</button></main>`;
-  $app.querySelectorAll('.sinif').forEach((b) => b.onclick = () => git(b.dataset.s));
+  $app.querySelectorAll('.sinif').forEach((b) => b.onclick = () => git('s' + b.dataset.s));
   $app.querySelector('#ayar').onclick = () => git('ayarlar');
 }
 
@@ -208,7 +209,7 @@ async function basla() {
   } catch (e) {
     $app.innerHTML = '<main><div class="kart ozel"><h2>Veri yüklenemedi</h2><p>İnternet bağlantısını kontrol edip yeniden açın.</p></div></main>'; return;
   }
-  if (!rota() && durum.favori && !sessionStorage.getItem('plancepte.acildi')) { try { sessionStorage.setItem('plancepte.acildi', '1'); } catch (e) { /* */ } location.hash = '#/' + durum.favori; }
+  if (!rota() && durum.favori && !sessionStorage.getItem('plancepte.acildi')) { try { sessionStorage.setItem('plancepte.acildi', '1'); } catch (e) { /* */ } location.hash = '#s' + durum.favori; }
   cizim();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
