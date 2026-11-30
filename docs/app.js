@@ -112,7 +112,7 @@ function haftaEkrani(s) {
       ${notKarti(s, no)}
       <div class="alt">${no} / ${P.haftalar.length} Hafta</div>
     </main>
-    <button class="fab" id="not"><span>✎</span>${S().notlar[s]?.[no] ? 'Notu Düzenle' : 'Not Ekle'}</button>`;
+    <button class="fab" id="not" aria-label="${S().notlar[s]?.[no] ? 'Notu düzenle' : 'Not ekle'}">✎</button>`;
 
   $app.querySelector('.hf.secili')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   const dur = (n) => { gezilen[s] = n; haftaEkrani(s); };
@@ -247,7 +247,7 @@ function ayarlarEkrani() {
       <section class="kart ayar"><h2>Yedek</h2>
         <p>Notlarınız, işlendi işaretleriniz ve sezonlarınız yalnızca bu telefonda saklanır.</p>
         <div class="dugmeler" style="justify-content:flex-start"><button class="btn ana" id="yedek">Yedeği indir</button><label class="btn" style="cursor:pointer">Yedekten dön<input id="don" type="file" accept="application/json" hidden></label></div></section>
-      <section class="kart ayar"><p>Plan Cepte 0.2 · reklamsız, çevrimdışı çalışır. Kaynak: MEB çerçeve yıllık plan taslağı ve okul planı.</p></section>
+      <section class="kart ayar"><p>Plan Cepte 0.3 (önbellek v4) · reklamsız, çevrimdışı çalışır. Kaynak: MEB çerçeve yıllık plan taslağı ve okul planı.</p></section>
     </main>`;
   $app.querySelector('#geri').onclick = () => (history.length > 1 ? history.back() : git(''));
   $app.querySelector('#tk').onclick = () => git('takvim');
@@ -371,6 +371,10 @@ async function basla() {
   }
   if (!rota() && durum.favori && D(durum.favori) && !sessionStorage.getItem('plancepte.acildi')) { try { sessionStorage.setItem('plancepte.acildi', '1'); } catch (e) { /* */ } location.hash = '#s' + durum.favori; }
   cizim();
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    const eskiVardi = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (eskiVardi) location.reload(); });
+    navigator.serviceWorker.register('sw.js').then((r) => r.update()).catch(() => {});
+  }
 }
 basla();

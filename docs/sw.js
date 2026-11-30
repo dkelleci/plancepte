@@ -1,5 +1,5 @@
 // Çevrimdışı çalışma: uygulama kabuğu ve veri paketi önbelleğe alınır (önce önbellek, arkada güncelle).
-const SURUM = 'plancepte-v3';
+const SURUM = 'plancepte-v4';
 const DOSYALAR = ['./', 'index.html', 'style.css', 'app.js', 'engine.js', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'data/mufredat.json', 'data/takvim-2026-2027.json'];
@@ -12,7 +12,7 @@ self.addEventListener('activate', (e) => {
 // Çevrimiçiyken hep en yeni dosya (güncellemeler hemen görünür), çevrimdışıyken önbellek.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).then((r) => {
+  e.respondWith(fetch(e.request, { cache: 'reload' }).then((r) => {
     if (r.ok && new URL(e.request.url).origin === location.origin) { const k = r.clone(); caches.open(SURUM).then((c) => c.put(e.request, k)); }
     return r;
   }).catch(() => caches.match(e.request, { ignoreSearch: true })));

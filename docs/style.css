@@ -95,8 +95,7 @@ main{flex:1;padding:12px 12px 0;display:flex;flex-direction:column;gap:12px}
 .islendi.evet{border-color:var(--mavi-parlak);background:var(--mavi-acik);color:var(--mavi-metin);font-weight:600}
 .alt{position:sticky;bottom:0;text-align:center;padding:10px 0 calc(env(safe-area-inset-bottom) + 12px);color:var(--soluk);font-size:1.05rem;background:linear-gradient(transparent,var(--bg) 35%);margin-top:auto}
 main::after{content:'';display:block;height:96px;flex:none}
-.fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(env(safe-area-inset-bottom) + 56px);z-index:6;background:var(--bordo);color:#fff;border-radius:50%;width:76px;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 18px rgba(125,16,52,.45);font-size:.8rem;font-weight:600}
-.fab span{font-size:1.4rem;line-height:1}
+.fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(env(safe-area-inset-bottom) + 56px);z-index:6;background:var(--bordo);color:#fff;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(125,16,52,.45);font-size:1.5rem;line-height:1}
 
 /* iletişim kutuları ve formlar */
 dialog{border:0;border-radius:20px;padding:18px;width:min(92vw,480px);background:var(--kart);color:var(--yazi);box-shadow:0 10px 40px rgba(0,0,0,.4)}
