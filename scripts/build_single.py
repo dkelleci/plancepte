@@ -2,7 +2,7 @@
 import json, re, sys
 r = lambda f: open('docs/' + f, encoding='utf-8').read()
 engine = re.sub(r'^export ', '', r('engine.js'), flags=re.M)
-app = r('app.js').replace("import { dagit, tarihCoz } from './engine.js';\n", '')
+app = re.sub(r"^import .*engine\.js';\n", '', r('app.js'), flags=re.M)
 muf, tak = r('data/mufredat.json'), r('data/takvim-2026-2027.json')
 app = re.sub(r"\[M, T\] = await Promise\.all\(.*?\)\);", "[M, T] = [JSON.parse(MUF), JSON.parse(TAK)];", app, flags=re.S)
 app = app.replace("if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});", '')

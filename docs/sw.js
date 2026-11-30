@@ -1,5 +1,5 @@
 // Çevrimdışı çalışma: uygulama kabuğu ve veri paketi önbelleğe alınır (önce önbellek, arkada güncelle).
-const SURUM = 'plancepte-v1';
+const SURUM = 'plancepte-v2';
 const DOSYALAR = ['./', 'index.html', 'style.css', 'app.js', 'engine.js', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'data/mufredat.json', 'data/takvim-2026-2027.json'];

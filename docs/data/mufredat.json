@@ -5,7 +5,9 @@
   "9": {
    "sinif": 9,
    "ders": "Matematik",
+   "grup": "Zorunlu",
    "program": "TYMM",
+   "surecEtiketi": "Süreç Bileşenleri",
    "haftalikSaat": 6,
    "otp": true,
    "kazanimlar": [
@@ -264,7 +266,9 @@
   "10": {
    "sinif": 10,
    "ders": "Matematik",
+   "grup": "Zorunlu",
    "program": "TYMM",
+   "surecEtiketi": "Süreç Bileşenleri",
    "haftalikSaat": 6,
    "otp": true,
    "kazanimlar": [
@@ -535,7 +539,9 @@
   "11": {
    "sinif": 11,
    "ders": "Matematik",
+   "grup": "Zorunlu",
    "program": "TYMM",
+   "surecEtiketi": "Süreç Bileşenleri",
    "haftalikSaat": 6,
    "otp": true,
    "kazanimlar": [
@@ -732,7 +738,9 @@
   "12": {
    "sinif": 12,
    "ders": "Matematik",
+   "grup": "Zorunlu",
    "program": "Eski",
+   "surecEtiketi": "Kazanım Açıklaması",
    "haftalikSaat": 6,
    "otp": false,
    "kazanimlar": [
@@ -1084,6 +1092,243 @@
     "GEOMETRİ"
    ],
    "toplamSaat": 216
+  },
+  "12u": {
+   "sinif": 12,
+   "ders": "Matematik Uygulamaları",
+   "grup": "Seçmeli",
+   "program": "Okul planı",
+   "haftalikSaat": 2,
+   "otp": false,
+   "surecEtiketi": "Açıklama",
+   "kazanimlar": [
+    {
+     "kod": "1.1.1",
+     "ad": "Belirlediği bir araştırma konusu ile ilgili veri toplar.",
+     "unite": "1.1. Matematik ve Planlama",
+     "konu": "",
+     "surecBilesenleri": "Veri toplama çalışması yapılırken doküman ve anket hazırlama, görüşme gibi yöntemlerden yararlanılır.",
+     "olcme": "15 Temmuz Demokrasi ve Millî Birlik Günü / İlköğretim Haftası (Eylül ayının 3. haftası)",
+     "saat": 2
+    },
+    {
+     "kod": "1.1.2",
+     "ad": "Verileri tablo veya grafik kullanarak temsil eder.",
+     "unite": "1.1. Matematik ve Planlama",
+     "konu": "",
+     "surecBilesenleri": "a) Çizgi grafiği, sütun grafiği, daire grafiği ve histograma yer verilir.\nb) Serpme ve kutu grafiklerine yer verilmez.",
+     "olcme": "",
+     "saat": 2
+    },
+    {
+     "kod": "1.1.3",
+     "ad": "Temsil edilen verileri yorumlar.",
+     "unite": "1.1. Matematik ve Planlama",
+     "konu": "",
+     "surecBilesenleri": "",
+     "olcme": "Hayvanları Koruma Günü (4 Ekim)",
+     "saat": 2
+    },
+    {
+     "kod": "1.1.4",
+     "ad": "Araştırma sonuçlarını değerlendirerek yazılı/sözlü şekilde sunar.",
+     "unite": "1.1. Matematik ve Planlama",
+     "konu": "",
+     "surecBilesenleri": "a) Sunumda araştırma sonuçlarının dağılım yüzdelerine yer verilir. \nb) Bilgi ve iletişim teknolojilerinden yararlanılır.",
+     "olcme": "",
+     "saat": 2
+    },
+    {
+     "kod": "1.2.1",
+     "ad": "Seçtiği bir proje bütçesindeki giderler ile ilgili veri toplar.",
+     "unite": "1.2. Matematik ve Bütçeleme",
+     "konu": "",
+     "surecBilesenleri": "a) Bütçe hazırlama aşamalarına değinilir.\nb) Oda dekorasyonu, oyun alanı tasarlama, maket ev inşa etme gibi proje örneklerinde bütçelerin harcama kalemleri üzerinde durulur.",
+     "olcme": "",
+     "saat": 2
+    },
+    {
+     "kod": "1.2.2",
+     "ad": "Proje bütçesindeki giderler ile ilgili verileri tablo veya grafik kullanarak karşılaştırır.",
+     "unite": "1.2. Matematik ve Bütçeleme",
+     "konu": "",
+     "surecBilesenleri": "a) Proje örneklerindeki kütle, hacim ve miktar bazında malzeme fiyatlarının karşılaştırılması sağlanır. b) Çizgi grafiği, sütun grafiği, daire grafiği ve histograma yer verilir.\nc) Serpme ve kutu grafiklerine yer verilmez.",
+     "olcme": "",
+     "saat": 4
+    },
+    {
+     "kod": "1.2.3",
+     "ad": "Proje bütçesi örneği hazırlar.",
+     "unite": "1.2. Matematik ve Bütçeleme",
+     "konu": "",
+     "surecBilesenleri": "Farklı veriler, özel teklifler vb. durumlar dikkate alınır.",
+     "olcme": "Kızılay Haftası(29 Ekim-4 Kasım)",
+     "saat": 2
+    },
+    {
+     "kod": "1.2.4",
+     "ad": "Hazırladığı proje bütçesi örneğini yazılı/sözlü şekilde sunar.",
+     "unite": "1.2. Matematik ve Bütçeleme",
+     "konu": "",
+     "surecBilesenleri": "a) Sunumda harcama kalemlerinin dağılım yüzdelerine yer verilir. b) Bilgi ve iletişim teknolojilerinden yararlanılır.",
+     "olcme": "10 Kasım Atatürk'ü Anma Günü",
+     "saat": 4
+    },
+    {
+     "kod": "1.3.1",
+     "ad": "Geometrik cisimlerin yüzey, köşe ve ayrıt sayısı arasındaki bağıntıyı keşfeder.",
+     "unite": "1.3. Matematik ve Geometrik Cisimler",
+     "konu": "",
+     "surecBilesenleri": "Dik prizma (ders kitabı, zar, küp şeker vb.) ve dik piramit (ahşap/plastik nesne vb.) örneklerinden yararlanılır.",
+     "olcme": "Dünya Engelliler Günü (3 Aralık)",
+     "saat": 4
+    },
+    {
+     "kod": "1.3.2",
+     "ad": "Geometrik cisimlerin yüzey alanları ve hacimleri ile ilgili uygulamalar yapar.",
+     "unite": "1.3. Matematik ve Geometrik Cisimler",
+     "konu": "",
+     "surecBilesenleri": "Dik prizma (ders kitabı, zar, küp şeker vb.) ve dik piramit (ahşap/plastik nesne vb.) örnekleri ile ilgili yüzey alanı ve hacim uygulamalarına yer verilir.",
+     "olcme": "Tutum, Yatırım ve Türk Malları Haftası (12-18 Aralık)",
+     "saat": 4
+    },
+    {
+     "kod": "1.4.1",
+     "ad": "Astronomide kullanılan ölçü birimlerini açıklar.",
+     "unite": "1.4. Matematik ve Uzay",
+     "konu": "",
+     "surecBilesenleri": "Astronomik birim, ay kütlesi, dünya kütlesi, güneş kütlesi, güneş mesafesi, ay mesafesi, ışık yılı, par- sek gibi ölçü birimlerine yer verilir.",
+     "olcme": "",
+     "saat": 2
+    },
+    {
+     "kod": "1.4.2",
+     "ad": "Gezegenlerin çekim değerleri ile ilgili hesaplamalar yapar.",
+     "unite": "1.4. Matematik ve Uzay",
+     "konu": "",
+     "surecBilesenleri": "Kütle, yoğunluk, ekvatoral vb. çekim değerleri kullanılır.",
+     "olcme": "",
+     "saat": 2
+    },
+    {
+     "kod": "1.4.3",
+     "ad": "Gezegenler, yıldızlar ve galaksiler arasındaki mesafeleri karşılaştırır.",
+     "unite": "1.4. Matematik ve Uzay",
+     "konu": "",
+     "surecBilesenleri": "a) Samanyolu, Andromeda ve M33 galaksi örneklerine yer verilir. b) Takımyıldız örneklerine yer verilir.",
+     "olcme": "Enerji Tasarrufu Haftası (Ocak ayının 2. haftası)",
+     "saat": 4
+    },
+    {
+     "kod": "1.5.1",
+     "ad": "Güncel bir olay ile ilgili anket oluşturur.",
+     "unite": "1.5. Matematik ve Güncel Olaylar",
+     "konu": "",
+     "surecBilesenleri": "a) Anket hazırlama aşamalarına değinilir.\nb) Yerel, ulusal veya küresel kapsamda güncel konulara (sera gazı etkisi, doğal kaynakların sınırlılığı, ulusal bütçe vb.) yer verilir.\nc) MEB, TÜİK, BM, UNESCO vb. ulusal ve uluslararası kurumların açık kaynak verilerinden faydalanılır.",
+     "olcme": "",
+     "saat": 6
+    },
+    {
+     "kod": "1.5.2",
+     "ad": "Anket verilerini tablo veya grafik kullanarak temsil eder.",
+     "unite": "1.5. Matematik ve Güncel Olaylar",
+     "konu": "",
+     "surecBilesenleri": "a) Çizgi grafiği, sütun grafiği, daire grafiği ve histograma yer verilir.\nb) Serpme ve kutu grafiklerine yer verilmez.",
+     "olcme": "Yeşilay Haftası (1 Mart gününü içine alan hafta)",
+     "saat": 2
+    },
+    {
+     "kod": "1.5.3",
+     "ad": "Temsil edilen verileri yorumlar.",
+     "unite": "1.5. Matematik ve Güncel Olaylar",
+     "konu": "",
+     "surecBilesenleri": "",
+     "olcme": "",
+     "saat": 2
+    },
+    {
+     "kod": "1.5.4",
+     "ad": "Hazırladığı anket örneğini yazılı/sözlü şekilde sunar.",
+     "unite": "1.5. Matematik ve Güncel Olaylar",
+     "konu": "",
+     "surecBilesenleri": "a) Sunumda anket sonuçlarının dağılım yüzdelerine yer verilir. b) Bilgi ve iletişim teknolojilerinden yararlanılır.",
+     "olcme": "Kütüphaneler Haftası (Mart ayının son pazartesi gününü içine alan hafta)",
+     "saat": 4
+    },
+    {
+     "kod": "1.6.1",
+     "ad": "Sağlıklı bir yaşam tarzının özellikleri ile ilgili veri toplar.",
+     "unite": "1.6. Matematik ve Sağlıklı Yaşam",
+     "konu": "",
+     "surecBilesenleri": "a) Beslenme, diyet, egzersiz gibi çeşitli aktiviteler hakkında veri toplama çalışmalarına yer verilir. b) Veri toplama çalışmalarında Sağlık Bakanlığına bağlı sağlıklı yaşam merkezlerinden yararlanılır. c) Sağlıklı yemek seçenekleri oluşturulurken Türk mutfak kültürü göz önünde bulundurulur.",
+     "olcme": "",
+     "saat": 4
+    },
+    {
+     "kod": "1.6.2",
+     "ad": "Sağlıklı yaşam tarzı seçeneklerini tablo veya grafik kullanarak karşılaştırır.",
+     "unite": "1.6. Matematik ve Sağlıklı Yaşam",
+     "konu": "",
+     "surecBilesenleri": "a) Kalp atış hızı, sıvı alımı, uyku kalitesi, glisemik indeks, günlük kalori ihtiyacı gibi veriler üzerinde durulur.\nb) Fiziksel aktivite süreleri, gıdaların besin değerleri ve giyilebilir teknoloji ile ilgili veriler dikkate alı- nabilir.\nc) Çizgi grafiği, sütun grafiği, daire grafiği ve histograma yer verilir.\nç) Serpme ve kutu grafiklerine yer verilmez.",
+     "olcme": "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı",
+     "saat": 4
+    },
+    {
+     "kod": "1.6.3",
+     "ad": "Kendisine uygun bir sağlıklı yaşam tarzı planlar.",
+     "unite": "1.6. Matematik ve Sağlıklı Yaşam",
+     "konu": "",
+     "surecBilesenleri": "Sağlıklı yaşam tarzı planlamasının uzman gözetiminde yapılması sağlanır.",
+     "olcme": "",
+     "saat": 2
+    },
+    {
+     "kod": "1.7.1",
+     "ad": "Bütçelendirilmiş bir etkinliği masraf ve zamanlama açısından inceler.",
+     "unite": "1.7. Matematik ve Serbest Zaman Etkinlikleri",
+     "konu": "",
+     "surecBilesenleri": "Spor, kutlama, tatil veya okul gösterisi gibi etkinlik örneklerinden yararlanılır.",
+     "olcme": "Engelliler Haftası (10-16 Mayıs)",
+     "saat": 2
+    },
+    {
+     "kod": "1.7.2",
+     "ad": "Bütçelendirilmiş bir etkinliğin masraf ve zamanlama seçeneklerini tablo veya grafik kullanarak karşılaştırır.",
+     "unite": "1.7. Matematik ve Serbest Zaman Etkinlikleri",
+     "konu": "",
+     "surecBilesenleri": "a) Hava durumu verileri, döviz kurları gibi örneklerde masraf ve zamanlama seçeneklerine yer verilir.\nb) Konaklama (tam pansiyon, yarım pansiyon vb.), ulaşım (toplu taşıma, araç kiralama vb.), harcama (nakit, kredi kartı vb.) seçeneklerinden yararlanılır.\nc) Çizgi grafiği, sütun grafiği, daire grafiği ve histograma yer verilir.\nç) Serpme ve kutu grafiklerine yer verilmez.",
+     "olcme": "19 Mayıs Atatürk'ü Anma Gençlik ve Spor Bayramı",
+     "saat": 4
+    },
+    {
+     "kod": "1.7.3",
+     "ad": "Kendisine uygun bir etkinlik programı hazırlar.",
+     "unite": "1.7. Matematik ve Serbest Zaman Etkinlikleri",
+     "konu": "",
+     "surecBilesenleri": "Masrafı ve zamanı hesaplama üzerinde durulur.",
+     "olcme": "",
+     "saat": 2
+    },
+    {
+     "kod": "1.7.4",
+     "ad": "Hazırladığı etkinlik programını yazılı/sözlü şekilde sunar.",
+     "unite": "1.7. Matematik ve Serbest Zaman Etkinlikleri",
+     "konu": "",
+     "surecBilesenleri": "a) Sunumda etkinlik programlarının masraf ve zamanlama seçeneklerinin dağılım yüzdelerine yer verilir. b) Bilgi ve iletişim teknolojilerinden yararlanılır.",
+     "olcme": "",
+     "saat": 4
+    }
+   ],
+   "temalar": [
+    "1.1. Matematik ve Planlama",
+    "1.2. Matematik ve Bütçeleme",
+    "1.3. Matematik ve Geometrik Cisimler",
+    "1.4. Matematik ve Uzay",
+    "1.5. Matematik ve Güncel Olaylar",
+    "1.6. Matematik ve Sağlıklı Yaşam",
+    "1.7. Matematik ve Serbest Zaman Etkinlikleri"
+   ],
+   "toplamSaat": 72
   }
  }
 }

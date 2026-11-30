@@ -73,7 +73,8 @@ def main(xlsx, out):
         temalar = []
         for k in kazs:
             if not temalar or temalar[-1] != k['unite']: temalar.append(k['unite'])
-        muf[str(sinif)] = dict(sinif=sinif, ders='Matematik', program='TYMM' if sinif < 12 else 'Eski',
+        muf[str(sinif)] = dict(sinif=sinif, ders='Matematik', grup='Zorunlu', program='TYMM' if sinif < 12 else 'Eski',
+                               surecEtiketi='Süreç Bileşenleri' if sinif < 12 else 'Kazanım Açıklaması',
                                haftalikSaat=6, otp=any(p['tur']=='OTP' for h in haftalar for p in h['parcalar']), kazanimlar=kazs, temalar=temalar,
                                toplamSaat=sum(k['saat'] for k in kazs))
         ex[str(sinif)] = dict(haftalar=haftalar, tatiller=tatiller)

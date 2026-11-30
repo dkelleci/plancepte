@@ -75,41 +75,77 @@ function konumIndeksi(ogretim, haftalar, konum) {
 
 /**
  * Kazanımları öğretim haftalarına akıtır.
- * @returns {{haftalar:Array, ozet:{toplam:number, yerlesen:number, tasan:number, bosKapasite:number}}}
+ * @param {object} mufredat  bir dersin müfredat girdisi
+ * @param {object} takvim    sezon takvimi
+ * @param {Array<{hafta:number,saat:number}>} [kaymalar]  geride kalma kayıtları: takvim haftası `hafta`nın
+ *   `saat` saatlik içeriği işlenemedi; o haftanın kapasitesi tüketilir, içerik sonraki haftalara kayar.
+ * Yıl sonuna taşan içerik önce okul temelli planlama, sonra sosyal etkinlik saatlerinden karşılanır.
  */
-export function dagit(mufredat, takvim) {
+export function dagit(mufredat, takvim, kaymalar = []) {
   const haftalar = haftalariUret(takvim);
   const ogretim = haftalar.filter((h) => h.tur === 'OGRETIM');
   const hs = mufredat.haftalikSaat;
-  const kap = ogretim.map(() => hs);
-  const rezerve = ogretim.map(() => []);
+  const rezerve0 = [];
   for (const r of takvim.rezerve || []) {
     if (r.tur === 'OTP' && mufredat.otp === false) continue;
     const i = konumIndeksi(ogretim, haftalar, r.konum);
-    if (i < 0) continue;
-    const s = Math.min(r.saat, kap[i]);
-    rezerve[i].push({ tur: r.tur, saat: s });
-    kap[i] -= s;
+    if (i >= 0) rezerve0.push({ tur: r.tur, i, saat: Math.min(r.saat, hs) });
   }
-  const parcalar = ogretim.map(() => []);
-  let w = 0, tasan = 0, yerlesen = 0;
-  for (const k of mufredat.kazanimlar) {
-    let kalan = k.saat;
-    while (kalan > 0) {
-      while (w < ogretim.length && kap[w] === 0) w++;
-      if (w >= ogretim.length) { tasan += kalan; break; }
-      const s = Math.min(kalan, kap[w]);
-      parcalar[w].push({ tur: 'KAZANIM', kod: k.kod, saat: s });
-      kap[w] -= s; kalan -= s; yerlesen += s;
+  // kaymalar: öğretim haftası indeksine çevir
+  const kay = kaymalar.map((k) => ({ i: ogretim.findIndex((h) => h.no === k.hafta), saat: k.saat })).filter((k) => k.i >= 0)
+    .sort((a, b) => a.i - b.i);
+
+  const dene = (rezerve) => {
+    const kap = ogretim.map(() => hs);
+    const rz = ogretim.map(() => []);
+    for (const r of rezerve) {
+      const s = Math.min(r.saat, kap[r.i]);
+      if (s > 0) { rz[r.i].push({ tur: r.tur, saat: s }); kap[r.i] -= s; }
+    }
+    const erteleme = ogretim.map(() => 0);
+    for (const k of kay) {
+      let kalan = k.saat;
+      for (let w = k.i; w < ogretim.length && kalan > 0; w++) {
+        const s = Math.min(kalan, kap[w]);
+        if (s > 0) { erteleme[w] += s; kap[w] -= s; kalan -= s; }
+      }
+    }
+    const parcalar = ogretim.map(() => []);
+    let w = 0, tasan = 0, yerlesen = 0;
+    for (const k of mufredat.kazanimlar) {
+      let kalan = k.saat;
+      while (kalan > 0) {
+        while (w < ogretim.length && kap[w] === 0) w++;
+        if (w >= ogretim.length) { tasan += kalan; break; }
+        const s = Math.min(kalan, kap[w]);
+        parcalar[w].push({ tur: 'KAZANIM', kod: k.kod, saat: s });
+        kap[w] -= s; kalan -= s; yerlesen += s;
+      }
+    }
+    return { kap, rz, erteleme, parcalar, tasan, yerlesen };
+  };
+
+  let rezerve = rezerve0.map((r) => ({ ...r }));
+  let sonuc = dene(rezerve);
+  let feda = 0;
+  // taşan saatleri OTP (sonra sosyal etkinlik) saatlerinden karşıla
+  for (const tur of ['OTP', 'SOSYAL']) {
+    for (const r of rezerve.filter((x) => x.tur === tur).sort((a, b) => a.i - b.i)) {
+      if (sonuc.tasan <= 0) break;
+      const al = Math.min(r.saat, sonuc.tasan);
+      r.saat -= al; feda += al;
+      sonuc = dene(rezerve);
     }
   }
+  const { kap, rz, erteleme, parcalar, tasan, yerlesen } = sonuc;
   let bos = 0;
   ogretim.forEach((h, i) => {
     h.ogretimNo = i + 1;
-    h.parcalar = [...parcalar[i], ...rezerve[i]];
+    h.parcalar = [...parcalar[i], ...rz[i]];
+    if (erteleme[i]) h.parcalar.push({ tur: 'ERTELENDI', saat: erteleme[i] });
     h.bosSaat = kap[i];
     bos += kap[i];
   });
   haftalar.filter((h) => h.tur === 'TATIL').forEach((h) => { h.parcalar = []; });
-  return { haftalar, ozet: { toplam: mufredat.toplamSaat, yerlesen, tasan, bosKapasite: bos } };
+  return { haftalar, ozet: { toplam: mufredat.toplamSaat, yerlesen, tasan, bosKapasite: bos, rezervdenKarsilanan: feda } };
 }
