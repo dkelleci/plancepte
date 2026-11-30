@@ -46,7 +46,7 @@ main{flex:1;padding:12px 12px 0;display:flex;flex-direction:column;gap:12px}
 .sinif .no{width:52px;height:52px;border-radius:14px;background:var(--mavi);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.3rem;flex:none}
 .sinif.c9 .no{background:#123c8a;color:#fff}
 .sinif.c10 .no{background:#00798c;color:#fff}
-.sinif.c11 .no{background:#edae49;color:#0a1633}
+.sinif.c11 .no{background:#b06a00;color:#fff}
 .sinif.c12 .no{background:#d1495b;color:#fff}
 .sinif.secmeli .no{background:var(--bordo);color:#fff}
 .sinif .metin{flex:1;min-width:0}.sinif b{display:block;font-size:1.05rem}
