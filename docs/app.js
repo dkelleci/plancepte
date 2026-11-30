@@ -5,7 +5,6 @@ const KEY = 'plancepte.v2', ESKI_KEY = 'plancepte.v1';
 let M, T0; // müfredat paketi, varsayılan (paketle gelen) takvim
 const planlar = {};
 let gezilen = {}; // yalnızca bu açılışta gezilen haftalar: ana ekrana dönünce sıfırlanır
-let soruldu = {}; // kaydırma sorusu bu ekran açılışında bir kez sorulur
 
 // ---------- durum (yalnızca telefonda saklanır) ----------
 const bos = (sezon) => ({ takvim: null, tamam: {}, notlar: {}, kayma: {}, karar: {} });
@@ -59,7 +58,7 @@ function cizim() {
 
 // ---------- ders seçimi (sade, yalnızca lise matematik) ----------
 function secimEkrani() {
-  gezilen = {}; soruldu = {}; // her ders ekranı açıldığında içinde bulunulan hafta gösterilir
+  gezilen = {}; // her ders ekranı açıldığında içinde bulunulan hafta gösterilir
   const sirali = [...dersler()].sort((a, b) => (durum.favori === b) - (durum.favori === a));
   const grup = (ad) => {
     const l = sirali.filter((s) => D(s).grup === ad); if (!l.length) return '';
@@ -86,11 +85,11 @@ function haftaEkrani(s) {
   const no = Math.min(Math.max(gezilen[s] ?? bugunHaftasi(s), 1), P.haftalar.length);
   const bugun = bugunHaftasi(s);
   const h = P.haftalar[no - 1];
-  const tamam = S().tamam[s] || {};
+  const gecti = (x) => x.tur === 'OGRETIM' && tarihCoz(x.pazar) < bugunMs() && !x.parcalar.some((p) => p.tur === 'ERTELENDI');
 
   const serit = P.haftalar.map((x) => `
     <button class="hf${x.no === no ? ' secili' : ''}${x.tur === 'TATIL' ? ' tatil' : ''}${x.no === bugun ? ' bugun' : ''}" data-n="${x.no}">
-      <b>${x.no}. Hafta</b><small>${esc(x.etiketTam)}</small>${tamam[x.no] ? '<span class="tik">✓</span>' : ''}</button>`).join('');
+      <b>${x.no}. Hafta</b><small>${esc(x.etiketTam)}</small>${gecti(x) ? '<span class="tik">✓</span>' : ''}</button>`).join('');
 
   $app.innerHTML = `
     <header class="ust">
@@ -109,7 +108,7 @@ function haftaEkrani(s) {
         <div class="ilerleme"><i style="width:${(no / P.haftalar.length) * 100}%"></i></div>
       </section>
       ${icerik(s, h)}
-      ${h.tur === 'OGRETIM' ? `<button class="islendi${tamam[no] ? ' evet' : ''}" id="islendi">${tamam[no] ? '✓ Bu hafta işlendi' : 'Bu haftayı işlendi olarak işaretle'}</button>` : ''}
+      ${kaymaDugmesi(h)}
       ${notKarti(s, no)}
       <div class="alt">${no} / ${P.haftalar.length} Hafta</div>
     </main>
@@ -126,8 +125,10 @@ function haftaEkrani(s) {
   $app.querySelectorAll('.bolum-b').forEach((b) => b.onclick = () => {
     const k = b.parentElement.dataset.k; durum.acik[k] = !durum.acik[k]; kaydet(); b.parentElement.classList.toggle('acik', !!durum.acik[k]);
   });
-  const isl = $app.querySelector('#islendi');
-  if (isl) isl.onclick = () => { (S().tamam[s] ??= {})[no] = !tamam[no]; kaydet(); haftaEkrani(s); };
+  const kd = $app.querySelector('#kaydir'); if (kd) kd.onclick = () => kaymaOnay(s, h);
+  const kg = $app.querySelector('#kaydirGeri'); if (kg) kg.onclick = () => {
+    const l = S().kayma[s] || []; const i = l.findIndex((k) => k.hafta === h.no); if (i >= 0) l.splice(i, 1); kaydet(); yenile(); haftaEkrani(s);
+  };
   $app.querySelector('#not').onclick = () => notDialogu(s, no);
 
   let x0 = null, y0 = null; // sola/sağa kaydırarak hafta değiştirme
@@ -138,7 +139,6 @@ function haftaEkrani(s) {
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) { const n = no + (dx < 0 ? 1 : -1); if (n >= 1 && n <= P.haftalar.length) dur(n); }
   };
-  if (!soruldu[s]) { soruldu[s] = true; kaymaSor(s); }
 }
 
 function bolum(k, ikon, baslik, ozet, govde) {
@@ -203,30 +203,21 @@ function notDialogu(s, no) {
   });
 }
 
-// ---------- geride kalınca otomatik kaydırma ----------
-function kaymaSor(s) {
-  const b = bugunMs(), P = plan(s), tamam = S().tamam[s] || {}, karar = (S().karar[s] ||= {});
-  const bekleyen = P.haftalar.filter((h) => h.tur === 'OGRETIM' && tarihCoz(h.pazar) < b && !tamam[h.no] && !karar[h.no]
-    && h.parcalar.some((p) => p.tur === 'KAZANIM'));
-  if (!bekleyen.length) return;
-  const son = bekleyen[bekleyen.length - 1];
-  const saat = son.parcalar.filter((p) => p.tur === 'KAZANIM').reduce((t, p) => t + p.saat, 0);
-  const cogul = bekleyen.length > 1;
-  const oncekiler = bekleyen.slice(0, -1);
-  const hepsiIsl = (hf) => hf.forEach((x) => { (S().tamam[s] ??= {})[x.no] = true; });
-  dialog(`<h2>${D(s).sinif}. Sınıf · ${son.no}. Hafta işlendi mi?</h2>
-    <p>${cogul ? `${bekleyen.length} geçmiş hafta işaretlenmemiş, en sonuncusu ${son.no}. hafta (${esc(son.etiketTam)}).` : `${son.no}. hafta (${esc(son.etiketTam)}) geçti ama işlendi olarak işaretlenmedi.`}
-    İşlenmediyse kalan içeriği ${saat} saat ileri kaydırabilirim; yıl sonuna taşan kısım önce okul temelli planlama saatlerinden karşılanır.</p>
-    <div class="dugmeler dikey">
-      <button class="btn ana" id="k-kaydir">${son.no}. hafta işlenmedi, planı kaydır</button>
-      <button class="btn" id="k-isl">${cogul ? 'Hepsi işlendi' : 'İşlendi'}</button>
-      <button class="btn" id="k-gec">İşlenmedi ama kaydırma</button>
-      <button class="btn" id="k-sonra">Sonra sor</button></div>`, (d, kapat) => {
-    const bitir = () => { kaydet(); yenile(); kapat(); haftaEkrani(s); };
-    d.querySelector('#k-kaydir').onclick = () => { hepsiIsl(oncekiler); (S().kayma[s] ??= []).push({ hafta: son.no, saat }); karar[son.no] = 'kaydi'; bitir(); };
-    d.querySelector('#k-isl').onclick = () => { hepsiIsl(bekleyen); bitir(); };
-    d.querySelector('#k-gec').onclick = () => { hepsiIsl(oncekiler); karar[son.no] = 'gec'; bitir(); };
-    d.querySelector('#k-sonra').onclick = kapat;
+// ---------- isteğe bağlı kaydırma ----------
+// Geçmiş haftalar otomatik işlenmiş sayılır. Bir hafta işlenemediyse kullanıcı o hafta ekranından planı kaydırır.
+function kaymaDugmesi(h) {
+  if (h.tur !== 'OGRETIM') return '';
+  if (h.parcalar.some((p) => p.tur === 'ERTELENDI')) return '<button class="islendi" id="kaydirGeri">Kaydırmayı geri al</button>';
+  if (h.parcalar.some((p) => p.tur === 'KAZANIM') && tarihCoz(h.pazartesi) <= bugunMs()) return '<button class="islendi" id="kaydir">Bu haftayı işleyemedim, planı kaydır</button>';
+  return '';
+}
+function kaymaOnay(s, h) {
+  const saat = h.parcalar.filter((p) => p.tur === 'KAZANIM').reduce((t, p) => t + p.saat, 0);
+  dialog(`<h2>${h.no}. hafta kaydırılsın mı?</h2>
+    <p>Bu haftanın ${saat} saatlik içeriği sonraki haftalara geçer ve sonraki haftaların içeriği de aynı kadar ileri kayar. Yıl sonuna taşan kısım önce okul temelli planlama saatlerinden karşılanır. Ayarlar'dan ya da bu haftadan geri alabilirsiniz.</p>
+    <div class="dugmeler"><button class="btn" id="iptal">Vazgeç</button><button class="btn ana" id="tamam">Kaydır</button></div>`, (d, kapat) => {
+    d.querySelector('#iptal').onclick = kapat;
+    d.querySelector('#tamam').onclick = () => { (S().kayma[s] ??= []).push({ hafta: h.no, saat }); kaydet(); yenile(); kapat(); haftaEkrani(s); };
   });
 }
 
@@ -264,7 +255,7 @@ function ayarlarEkrani() {
   const sez = $app.querySelector('#sez'); if (sez) sez.onchange = () => { durum.sezon = sez.value; kaydet(); yenile(); ayarlarEkrani(); };
   $app.querySelectorAll('[data-geri]').forEach((b) => b.onclick = () => {
     const [s, i] = b.dataset.geri.split(':'); const l = S().kayma[s]; const [k] = l.splice(Number(i), 1);
-    if (S().karar[s]) delete S().karar[s][k.hafta]; kaydet(); yenile(); ayarlarEkrani();
+    kaydet(); yenile(); ayarlarEkrani();
   });
   $app.querySelector('#yedek').onclick = () => {
     const a = document.createElement('a');
@@ -311,7 +302,8 @@ function takvimCiz() {
       <section class="kart ayar"><h2>Eğitim-öğretim yılı</h2><div class="form">
         <label>Sezon adı<input id="t-sezon" value="${esc(tk.sezon)}"></label>
         <label>Okulun açılışı<input type="date" id="t-bas" value="${tk.baslangic}"></label>
-        <label>Okulun kapanışı<input type="date" id="t-bit" value="${tk.bitis}"></label></div></section>
+        <label>Okulun kapanışı<input type="date" id="t-bit" value="${tk.bitis}"></label></div>
+        <p>Hafta sayısı bu iki tarihten hesaplanır. Tarihler yalnızca sezon başında bir kez girilir.</p></section>
       <section class="kart ayar"><h2>Tatiller</h2>
         ${tk.tatiller.map((t, i) => `<div class="satir" style="margin-bottom:8px"><label class="tam">Ad<input data-t="${i}.ad" value="${esc(t.ad)}"></label>
           <label>Başlangıç<input type="date" data-t="${i}.bas" value="${t.bas}"></label><label>Bitiş<input type="date" data-t="${i}.bit" value="${t.bit}"></label>
