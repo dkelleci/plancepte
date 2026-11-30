@@ -62,12 +62,12 @@ function secimEkrani() {
   const sirali = [...dersler()].sort((a, b) => (durum.favori === b) - (durum.favori === a));
   const grup = (ad) => {
     const l = sirali.filter((s) => D(s).grup === ad); if (!l.length) return '';
-    return `<div class="grup">${ad} matematik</div>` + l.map((s) => {
+    return `<div class="grup">${ad === 'Seçmeli' ? 'Seçmeli dersler' : 'Dersler'}</div>` + l.map((s) => {
       const hn = bugunHaftasi(s), h = plan(s).haftalar[hn - 1];
       const ilk = h.parcalar.find((p) => p.tur === 'KAZANIM');
       const alt = h.tur === 'TATIL' ? h.tatilAdi : ilk ? (kazanim(s, ilk.kod).konu || kazanim(s, ilk.kod).unite) : (h.parcalar[0]?.tur === 'SOSYAL' ? 'Sosyal Etkinlik' : h.parcalar[0]?.tur === 'ERTELENDI' ? 'İşlenemedi, kaydırıldı' : 'Okul Temelli Planlama');
       const ad2 = D(s).grup === 'Seçmeli' ? D(s).ders : 'Matematik';
-      return `<button class="kart sinif ${D(s).grup === 'Seçmeli' ? 'secmeli' : ''}" data-s="${s}"><span class="no">${D(s).sinif}</span>
+      return `<button class="kart sinif c${D(s).sinif} ${D(s).grup === 'Seçmeli' ? 'secmeli' : ''}" data-s="${s}"><span class="no">${D(s).sinif}</span>
         <span class="metin"><b>${D(s).sinif}. Sınıf ${esc(ad2)}${durum.favori === s ? ' ★' : ''}</b><small>${hn}. Hafta · ${esc(alt)}</small></span><span class="git">›</span></button>`;
     }).join('');
   };
