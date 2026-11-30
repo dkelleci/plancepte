@@ -57,7 +57,7 @@ main{flex:1;padding:12px 12px 0;display:flex;flex-direction:column;gap:12px}
 /* hafta şeridi */
 .serit{padding:12px 6px 10px}
 .serit-ic{display:flex;align-items:center;gap:2px}
-.oklar{width:34px;height:34px;flex:none;border-radius:50%;background:var(--mavi-acik);display:grid;place-items:center;color:var(--mavi-metin);font-size:1.1rem}
+.oklar{width:44px;height:44px;flex:none;border-radius:50%;background:var(--secili-bg);display:grid;place-items:center;color:var(--secili-yazi);font-size:1.7rem;line-height:1;padding-bottom:3px}
 .oklar:disabled{opacity:.35}
 .haftalar{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 4px 6px;scrollbar-width:none;flex:1}
 .haftalar::-webkit-scrollbar{display:none}
