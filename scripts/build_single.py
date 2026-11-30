@@ -4,7 +4,7 @@ r = lambda f: open('docs/' + f, encoding='utf-8').read()
 engine = re.sub(r'^export ', '', r('engine.js'), flags=re.M)
 app = re.sub(r"^import .*engine\.js';\n", '', r('app.js'), flags=re.M)
 muf, tak = r('data/mufredat.json'), r('data/takvim-2026-2027.json')
-app = re.sub(r"\[M, T\] = await Promise\.all\(.*?\)\);", "[M, T] = [JSON.parse(MUF), JSON.parse(TAK)];", app, flags=re.S)
+app = re.sub(r"\[M, T0\] = await Promise\.all\(.*?\)\);", "[M, T0] = [JSON.parse(MUF), JSON.parse(TAK)];", app, flags=re.S)
 app = app.replace("if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});", '')
 html = '<title>Plan Cepte</title>\n<style>' + r('style.css') + '</style>\n<div id="app"></div>\n<script type="module" src="app.js"></script>'
 js = f"const MUF = {json.dumps(muf)};\nconst TAK = {json.dumps(tak)};\n" + engine + '\n' + app
