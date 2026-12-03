@@ -1,7 +1,13 @@
-"""MEB çerçeve yıllık plan Excel'ini (taslak-planlar-tümü.xlsx) müfredat JSON paketine çevirir.
-Kullanım: python3 -I scripts/xlsx_to_json.py <excel> <cikti_dizini>
-Çıktı: mufredat.json (sabitler) ve excel-haftalar.json (doğrulama için MEB'in haftalık dağılımı)."""
-import sys, re, json, openpyxl
+"""Veri paketini TEK akışta üretir: MEB çerçeve yıllık plan Excel'i (zorunlu dersler, 9-12) + okul Word planı
+(12. sınıf Matematik Uygulamaları, seçmeli) -> mufredat.json. Seçmeli ders ayrı bir adımla eklenmediği için
+Excel yeniden dönüştürülünce silinemez.
+Kullanım: python3 -I scripts/xlsx_to_json.py <excel> <seçmeli.docx> <cikti_dizini>
+Çıktı: mufredat.json (tüm dersler) ve excel-haftalar.json (doğrulama için MEB'in haftalık dağılımı).
+Yeni seçmeli ders eklemek için SECMELI listesine bir satır ekleyin."""
+import sys, re, json, importlib.util, os, openpyxl
+
+# (anahtar, ders adı, sınıf): Word dosyası komut satırından gelir; birden çok seçmeli için dosya listesi genişletilebilir.
+SECMELI = [('12u', 'Matematik Uygulamaları', 12)]
 
 def clean(v):
     if v is None: return ''
@@ -63,7 +69,13 @@ def parse_sheet(ws, sinif):
     # boş satırlarda (merge) süreç bileşenleri bulunamadıysa ilk dolu değeri al
     return [kaz[k] for k in kaz_order], haftalar, tatiller
 
-def main(xlsx, out):
+def secmeli_yukle():
+    # python -I betik dizinini yola eklemez; yardımcıyı dosya yolundan yükle
+    yol = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'docx_secmeli.py')
+    spec = importlib.util.spec_from_file_location('docx_secmeli', yol); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+def main(xlsx, docx_yolu, out):
     wb = openpyxl.load_workbook(xlsx)
     muf = {}; ex = {}
     for name in wb.sheetnames:
@@ -78,10 +90,20 @@ def main(xlsx, out):
                                haftalikSaat=6, otp=any(p['tur']=='OTP' for h in haftalar for p in h['parcalar']), kazanimlar=kazs, temalar=temalar,
                                toplamSaat=sum(k['saat'] for k in kazs))
         ex[str(sinif)] = dict(haftalar=haftalar, tatiller=tatiller)
-    json.dump(dict(surum='2026-2027', kaynak='MEB çerçeve yıllık plan taslağı', siniflar=muf), open(out + '/mufredat.json', 'w'), ensure_ascii=False, indent=1)
-    json.dump(ex, open(out + '/excel-haftalar.json', 'w'), ensure_ascii=False, indent=1)
+    sec = secmeli_yukle()
+    for anahtar, ders, sinif in SECMELI:
+        girdi, satir = sec.secmeli_girdisi(docx_yolu, ders, sinif)
+        muf[anahtar] = girdi
+        print(anahtar, 'kazanım', len(girdi['kazanimlar']), 'saat', girdi['toplamSaat'], 'hafta satırı', satir)
+    # hem iki dosya da okunabildi hem de beklenen dersler var: ancak o zaman yaz
+    beklenen = {str(n) for n in (9, 10, 11, 12)} | {a for a, _, _ in SECMELI}
+    eksik = beklenen - set(muf)
+    if eksik: raise SystemExit('Eksik ders: ' + ', '.join(sorted(eksik)))
+    json.dump(dict(surum='2026-2027', kaynak='MEB çerçeve yıllık plan taslağı ve okul planı', siniflar=muf), open(out + '/mufredat.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(ex, open(out + '/excel-haftalar.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for s, v in muf.items():
-        print(s, 'kazanım', len(v['kazanimlar']), 'saat', v['toplamSaat'], 'tema', len(v['temalar']), 'hafta', len(ex[s]['haftalar']))
+        print(s, 'kazanım', len(v['kazanimlar']), 'saat', v['toplamSaat'], 'tema', len(v['temalar']), 'hafta', len(ex[s]['haftalar']) if s in ex else '-')
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    if len(sys.argv) != 4: raise SystemExit(__doc__)
+    main(*sys.argv[1:4])

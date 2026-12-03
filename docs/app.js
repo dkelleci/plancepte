@@ -1,4 +1,4 @@
-import { dagit, tarihCoz, tarihYaz, haftalariUret } from './engine.js';
+import { dagit, tarihCoz, tarihYaz, haftalariUret, kaymaEslesir, sezonTakvimi, tahminiTakvim, takvimDogrula, yedegiDogrula, durumuTasi, DURUM_SURUMU } from './engine.js';
 
 const $app = document.getElementById('app');
 const KEY = 'plancepte.v2', ESKI_KEY = 'plancepte.v1';
@@ -7,19 +7,43 @@ const planlar = {};
 let gezilen = {}; // yalnızca bu açılışta gezilen haftalar: ana ekrana dönünce sıfırlanır
 
 // ---------- durum (yalnızca telefonda saklanır) ----------
-const bos = (sezon) => ({ takvim: null, tamam: {}, notlar: {}, kayma: {}, karar: {} });
-let durum = { v: 2, favori: null, sezon: '2026-2027', sezonlar: {}, acik: { oc: true } };
-try {
-  const ham = localStorage.getItem(KEY);
-  if (ham) durum = { ...durum, ...JSON.parse(ham) };
-  else {
-    const e = JSON.parse(localStorage.getItem(ESKI_KEY) || 'null'); // v1 verisini taşı
-    if (e) { durum.favori = e.favori ?? null; durum.sezonlar['2026-2027'] = { ...bos(), tamam: e.tamam || {}, notlar: e.notlar || {} }; }
+const bos = () => ({ takvim: null, tamam: {}, notlar: {}, kayma: {}, karar: {} });
+let durum = { v: DURUM_SURUMU, favori: null, sezon: '2026-2027', sezonlar: {}, acik: { oc: true } };
+// Not ve kaydırma kayıtları haftanın pazartesi tarihine (YYYY-MM-DD) bağlıdır; takvim değişse de aynı tarihli haftada kalır.
+
+function bildir(metin) { // kısa süreli, engellemeyen uyarı
+  const el = document.createElement('div'); el.className = 'bildirim'; el.setAttribute('role', 'alert'); el.textContent = metin;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 9000);
+}
+/** Durumu yazar ve yazılanı geri okuyarak doğrular; başarısızsa false döner. */
+const yaz = () => {
+  try { const m = JSON.stringify(durum); localStorage.setItem(KEY, m); return localStorage.getItem(KEY) === m; } catch (e) { return false; }
+};
+const kaydet = () => {
+  const ok = yaz();
+  if (!ok) bildir('Kaydedilemedi: tarayıcı depolaması yazmaya izin vermiyor (dolu ya da kapalı olabilir). Bu değişiklik uygulama kapanınca kaybolur. Ayarlar’dan yedeği indirmeyi deneyin.');
+  return ok;
+};
+/** Kayıtlı veriyi okur, doğrular, gerekirse yeni şemaya taşır. Bozuksa ham veriyi ayrı anahtara saklar. */
+function yukle() {
+  let ham = null;
+  try { ham = localStorage.getItem(KEY); } catch (e) { return; }
+  try {
+    if (ham) { durum = yedegiDogrula({ durum: JSON.parse(ham) }, M, T0); if (JSON.parse(ham).v !== DURUM_SURUMU) yaz(); }
+    else {
+      const e = JSON.parse(localStorage.getItem(ESKI_KEY) || 'null'); // v1 verisini taşı
+      if (e) { durum.favori = e.favori ?? null; durum.sezonlar['2026-2027'] = { ...bos(), tamam: e.tamam || {}, notlar: { } }; durum.v = 2;
+        for (const [d, n] of Object.entries(e.notlar || {})) durum.sezonlar['2026-2027'].notlar[d] = n;
+        durumuTasi(durum, T0); yaz(); }
+    }
+  } catch (err) {
+    try { localStorage.setItem(KEY + '.bozuk', ham || ''); } catch (e2) { /* yoksay */ }
+    bildir('Kayıtlı veri okunamadı, boş başlandı. Eski kayıt silinmedi (' + (err.message || 'bilinmeyen hata') + ').');
   }
-} catch (e) { /* özel pencere vb. */ }
-const kaydet = () => { try { localStorage.setItem(KEY, JSON.stringify(durum)); } catch (e) { /* yoksay */ } };
+}
 const S = () => (durum.sezonlar[durum.sezon] ??= bos());
-const takvim = () => S().takvim || T0;
+const takvim = () => sezonTakvimi(durum.sezon, S(), T0);
+const tahminiMi = () => !!S().tahmini || (!S().takvim && durum.sezon !== T0.sezon);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const bugunMs = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); };
@@ -109,10 +133,10 @@ function haftaEkrani(s) {
       </section>
       ${icerik(s, h)}
       ${kaymaDugmesi(h)}
-      ${notKarti(s, no)}
+      ${notKarti(s, h)}
       <div class="alt">${no} / ${P.haftalar.length} Hafta</div>
     </main>
-    <button class="fab" id="not" aria-label="${S().notlar[s]?.[no] ? 'Notu düzenle' : 'Not ekle'}">✎</button>`;
+    <button class="fab" id="not" aria-label="${S().notlar[s]?.[h.pazartesi] ? 'Notu düzenle' : 'Not ekle'}">✎</button>`;
 
   $app.querySelector('.hf.secili')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   const dur = (n) => { gezilen[s] = n; haftaEkrani(s); };
@@ -127,9 +151,9 @@ function haftaEkrani(s) {
   });
   const kd = $app.querySelector('#kaydir'); if (kd) kd.onclick = () => kaymaOnay(s, h);
   const kg = $app.querySelector('#kaydirGeri'); if (kg) kg.onclick = () => {
-    const l = S().kayma[s] || []; const i = l.findIndex((k) => k.hafta === h.no); if (i >= 0) l.splice(i, 1); kaydet(); yenile(); haftaEkrani(s);
+    const l = S().kayma[s] || []; const i = l.findIndex((k) => k.pzt === h.pazartesi); if (i >= 0) l.splice(i, 1); kaydet(); yenile(); haftaEkrani(s);
   };
-  $app.querySelector('#not').onclick = () => notDialogu(s, no);
+  $app.querySelector('#not').onclick = () => notDialogu(s, h);
 
   let x0 = null, y0 = null; // sola/sağa kaydırarak hafta değiştirme
   const m = $app.querySelector('main');
@@ -181,7 +205,7 @@ function icerik(s, h) {
   </section>${ertHtml}${rozet}`;
 }
 
-const notKarti = (s, no) => { const n = S().notlar[s]?.[no]; return n ? `<section class="kart not-kart"><b>Notum</b><p>${esc(n)}</p></section>` : ''; };
+const notKarti = (s, h) => { const n = S().notlar[s]?.[h.pazartesi]; return n ? `<section class="kart not-kart"><b>Notum</b><p>${esc(n)}</p></section>` : ''; };
 
 function dialog(html, kur) {
   const d = document.createElement('dialog');
@@ -191,13 +215,13 @@ function dialog(html, kur) {
   kur(d, kapat); return d;
 }
 
-function notDialogu(s, no) {
-  dialog(`<h2>${D(s).sinif}. Sınıf · ${no}. Hafta notu</h2><textarea id="nt" placeholder="Bu haftayla ilgili notunuz…">${esc(S().notlar[s]?.[no] || '')}</textarea>
+function notDialogu(s, h) {
+  dialog(`<h2>${D(s).sinif}. Sınıf · ${h.no}. Hafta notu</h2><textarea id="nt" placeholder="Bu haftayla ilgili notunuz…">${esc(S().notlar[s]?.[h.pazartesi] || '')}</textarea>
     <div class="dugmeler"><button class="btn" id="iptal">Vazgeç</button><button class="btn ana" id="kaydet">Kaydet</button></div>`, (d, kapat) => {
     d.querySelector('#iptal').onclick = kapat;
     d.querySelector('#kaydet').onclick = () => {
       const v = d.querySelector('#nt').value.trim(); (S().notlar[s] ??= {});
-      if (v) S().notlar[s][no] = v; else delete S().notlar[s][no];
+      if (v) S().notlar[s][h.pazartesi] = v; else delete S().notlar[s][h.pazartesi];
       kaydet(); kapat(); haftaEkrani(s);
     };
   });
@@ -214,23 +238,40 @@ function kaymaDugmesi(h) {
 function kaymaOnay(s, h) {
   const saat = h.parcalar.filter((p) => p.tur === 'KAZANIM').reduce((t, p) => t + p.saat, 0);
   dialog(`<h2>${h.no}. hafta kaydırılsın mı?</h2>
-    <p>Bu haftanın ${saat} saatlik içeriği sonraki haftalara geçer ve sonraki haftaların içeriği de aynı kadar ileri kayar. Yıl sonuna taşan kısım önce okul temelli planlama saatlerinden karşılanır. Ayarlar'dan ya da bu haftadan geri alabilirsiniz.</p>
+    <p>Bu haftanın ${saat} saatlik içeriği sonraki haftalara geçer ve sonraki haftaların içeriği de aynı kadar ileri kayar. Yıl sonuna taşan kısım önce okul temelli planlama, sonra sosyal etkinlik saatlerinden karşılanır. Ayarlar'dan ya da bu haftadan geri alabilirsiniz.</p>
     <div class="dugmeler"><button class="btn" id="iptal">Vazgeç</button><button class="btn ana" id="tamam">Kaydır</button></div>`, (d, kapat) => {
     d.querySelector('#iptal').onclick = kapat;
-    d.querySelector('#tamam').onclick = () => { (S().kayma[s] ??= []).push({ hafta: h.no, saat }); kaydet(); yenile(); kapat(); haftaEkrani(s); };
+    d.querySelector('#tamam').onclick = () => { (S().kayma[s] ??= []).push({ pzt: h.pazartesi, saat }); kaydet(); yenile(); kapat(); haftaEkrani(s); };
   });
 }
 
 // ---------- ayarlar ----------
 const trTarih = (ms) => new Date(ms).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
+const kisaTarih = (pzt) => { const ms = tarihCoz(pzt); return `${trTarih(ms)} haftası`; };
+const turKaynak = { OTP: 'okul temelli planlamadan', SOSYAL: 'sosyal etkinlikten' };
 function ayarlarEkrani() {
   const T = takvim();
-  const ozetler = dersler().map((s) => { const o = plan(s).ozet; const ek = o.rezervdenKarsilanan ? ` (${o.rezervdenKarsilanan} saat OTP'den)` : '';
+  const ozetler = dersler().map((s) => { const o = plan(s).ozet;
+    const tur = Object.entries(o.rezervdenTur || {}).filter(([, v]) => v > 0).map(([k, v]) => `${v} saat ${turKaynak[k]}`);
+    const ek = tur.length ? ` (${tur.join(', ')} karşılandı)` : '';
     return `<tr><td>${esc(dersAdi(s))}</td><td>${o.yerlesen}/${o.toplam} saat${o.tasan ? `, <b>${o.tasan} saat sığmadı</b>` : ''}${ek}</td></tr>`; }).join('');
-  const kaymalar = dersler().flatMap((s) => (S().kayma[s] || []).map((k, i) => ({ s, k, i })));
-  const kaymaHtml = kaymalar.length ? kaymalar.map(({ s, k, i }) => `<div class="liste-b"><span>${esc(dersAdi(s))} · ${k.hafta}. hafta, ${k.saat} saat</span><button class="btn kucuk tehlike" data-geri="${s}:${i}">Geri al</button></div>`).join('')
+  // kayıtları takvimdeki haftalarla eşleştir; eşleşmeyenler silinmez, ayrı gösterilir
+  const eslesen = [], eslesmeyen = [];
+  for (const s of dersler()) {
+    const hs = plan(s).haftalar;
+    (S().kayma[s] || []).forEach((k, i) => (kaymaEslesir(hs, k) ? eslesen : eslesmeyen).push({ tur: 'kayma', s, k, i }));
+    for (const [anahtar, metin] of Object.entries(S().notlar[s] || {})) if (!hs.some((h) => h.pazartesi === anahtar)) eslesmeyen.push({ tur: 'not', s, anahtar, metin });
+  }
+  const etiket = (pzt, eski) => (pzt ? kisaTarih(pzt) : `${eski}. hafta (eski kayıt, tarihi bilinmiyor)`);
+  const kaymaHtml = eslesen.length ? eslesen.map(({ s, k, i }) => `<div class="liste-b"><span>${esc(dersAdi(s))} · ${esc(etiket(k.pzt))}, ${k.saat} saat</span><button class="btn kucuk tehlike" data-geri="${s}:${i}">Geri al</button></div>`).join('')
     : '<p>Kayıtlı kaydırma yok.</p>';
+  const eslesmeyenHtml = eslesmeyen.length ? `<section class="kart ayar"><h2>Eşleşmeyen kayıtlar</h2>
+      <p>Takvim değiştiği için bu kayıtların tarihine uyan bir hafta kalmadı; plana uygulanmıyorlar ama silinmediler. Takvimi eski haline getirirseniz yeniden eşleşirler. İstemiyorsanız silebilirsiniz.</p>
+      ${eslesmeyen.map((e) => e.tur === 'kayma'
+        ? `<div class="liste-b"><span>${esc(dersAdi(e.s))} · kaydırma · ${esc(etiket(e.k.pzt, e.k.hafta))}, ${e.k.saat} saat</span><button class="btn kucuk tehlike" data-geri="${e.s}:${e.i}">Sil</button></div>`
+        : `<div class="liste-b"><span>${esc(dersAdi(e.s))} · not · ${esc(etiket(/^\d{4}-/.test(e.anahtar) ? e.anahtar : null, e.anahtar))}<br><small>${esc(e.metin)}</small></span><button class="btn kucuk tehlike" data-not-sil="${e.s}|${e.anahtar}">Sil</button></div>`).join('')}
+    </section>` : '';
   const sezonlar = Object.keys(durum.sezonlar).includes(durum.sezon) ? Object.keys(durum.sezonlar) : [durum.sezon, ...Object.keys(durum.sezonlar)];
   $app.innerHTML = `
     <header class="ust"><button class="ikon" id="geri">←</button><h1>Ayarlar</h1><span class="ikon"></span></header>
@@ -244,28 +285,45 @@ function ayarlarEkrani() {
       </section>
       <section class="kart ayar"><h2>Saat kontrolü</h2><table>${ozetler}</table></section>
       <section class="kart ayar"><h2>Geride kalınca kaydırmalar</h2>${kaymaHtml}</section>
+      ${eslesmeyenHtml}
       <section class="kart ayar"><h2>Yedek</h2>
         <p>Notlarınız, işlendi işaretleriniz ve sezonlarınız yalnızca bu telefonda saklanır.</p>
         <div class="dugmeler" style="justify-content:flex-start"><button class="btn ana" id="yedek">Yedeği indir</button><label class="btn" style="cursor:pointer">Yedekten dön<input id="don" type="file" accept="application/json" hidden></label></div></section>
-      <section class="kart ayar"><p>Plan Cepte 0.3 (önbellek v4) · reklamsız, çevrimdışı çalışır. Kaynak: MEB çerçeve yıllık plan taslağı ve okul planı.</p></section>
+      <section class="kart ayar"><p>Plan Cepte 0.4 (önbellek v5) · reklamsız, çevrimdışı çalışır. Kaynak: MEB çerçeve yıllık plan taslağı ve okul planı.</p></section>
     </main>`;
   $app.querySelector('#geri').onclick = () => (history.length > 1 ? history.back() : git(''));
   $app.querySelector('#tk').onclick = () => git('takvim');
   $app.querySelector('#yeni').onclick = yeniSezon;
   const sez = $app.querySelector('#sez'); if (sez) sez.onchange = () => { durum.sezon = sez.value; kaydet(); yenile(); ayarlarEkrani(); };
   $app.querySelectorAll('[data-geri]').forEach((b) => b.onclick = () => {
-    const [s, i] = b.dataset.geri.split(':'); const l = S().kayma[s]; const [k] = l.splice(Number(i), 1);
+    const [s, i] = b.dataset.geri.split(':'); S().kayma[s].splice(Number(i), 1);
     kaydet(); yenile(); ayarlarEkrani();
+  });
+  $app.querySelectorAll('[data-not-sil]').forEach((b) => b.onclick = () => {
+    const [s, k] = b.dataset.notSil.split('|'); delete S().notlar[s][k]; kaydet(); ayarlarEkrani();
   });
   $app.querySelector('#yedek').onclick = () => {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ surum: 2, durum }, null, 1)], { type: 'application/json' }));
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ surum: DURUM_SURUMU, durum }, null, 1)], { type: 'application/json' }));
     a.download = `plancepte-yedek-${new Date().toISOString().slice(0, 10)}.json`; a.click();
   };
   $app.querySelector('#don').onchange = async (e) => {
-    try { const j = JSON.parse(await e.target.files[0].text()); if (!j.durum?.sezonlar) throw 0; durum = { ...durum, ...j.durum }; kaydet(); yenile(); alert('Yedek yüklendi.'); git(''); }
-    catch { alert('Bu dosya geçerli bir Plan Cepte yedeği değil.'); }
+    const dosya = e.target.files[0]; e.target.value = ''; if (!dosya) return;
+    let aday;
+    try { aday = yedegiDogrula(JSON.parse(await dosya.text()), M, T0); }
+    catch (err) { alert(err instanceof SyntaxError ? 'Bu dosya geçerli bir Plan Cepte yedeği değil (JSON okunamadı).' : (err.message || 'Bu dosya geçerli bir Plan Cepte yedeği değil.')); return; }
+    try { denemeCizim(aday); } catch (err) { alert('Yedek okundu ama bu sürümle plan hesaplanamadı, yüklenmedi.'); return; }
+    if (!confirm(`Bu telefondaki notlar, kaydırmalar ve sezonlar yedektekilerle DEĞİŞTİRİLECEK (${Object.keys(aday.sezonlar).length} sezon). Devam edilsin mi?`)) return;
+    const eski = durum; durum = aday;
+    if (!yaz()) { durum = eski; yenile(); alert('Yedek yüklenemedi: tarayıcı depolamasına yazılamadı. Mevcut verileriniz olduğu gibi duruyor.'); return; }
+    yenile(); alert('Yedek yüklendi.'); git('');
   };
+}
+
+/** Yedeğin ana ekranı ve hafta ekranlarını gerçekten çizebilecek veri olduğunu dener; durumu geri bırakır. */
+function denemeCizim(aday) {
+  const eski = durum; durum = aday; yenile();
+  try { for (const s of dersler()) { plan(s); bugunHaftasi(s); } } finally { durum = eski; yenile(); }
 }
 
 function yeniSezon() {
@@ -280,7 +338,7 @@ function yeniSezon() {
       const kay = (s) => tarihYaz(tarihCoz(s) + ky);
       t.sezon = ad; t.baslangic = kay(t.baslangic); t.bitis = kay(t.bitis);
       t.tatiller = t.tatiller.map((x) => ({ ...x, bas: kay(x.bas), bit: kay(x.bit) })); t.belirliGunler = [];
-      durum.sezonlar[ad] = { ...bos(), takvim: t, tahmini: true }; durum.sezon = ad; kaydet(); yenile(); kapat(); git('takvim');
+      durum.sezonlar[ad] = { ...bos(), takvim: t, ilkTakvim: JSON.parse(JSON.stringify(t)), tahmini: true }; durum.sezon = ad; kaydet(); yenile(); kapat(); git('takvim');
     };
   });
 }
@@ -298,7 +356,7 @@ function takvimCiz() {
   $app.innerHTML = `
     <header class="ust"><button class="ikon" id="geri">←</button><h1>Takvimi düzenle</h1><span class="ikon"></span></header>
     <main>
-      ${S().tahmini ? '<div class="uyari-kutu">Bu sezonun tarihleri geçen yıldan 52 hafta ileri alınarak tahmin edildi. Resmî tatilleri ve bayramları MEB çalışma takvimine göre düzeltin.</div>' : ''}
+      ${tahminiMi() ? '<div class="uyari-kutu">Bu sezonun tarihleri geçen yıldan 52 hafta ileri alınarak tahmin edildi. Resmî tatilleri ve bayramları MEB çalışma takvimine göre düzeltin.</div>' : ''}
       <section class="kart ayar"><h2>Eğitim-öğretim yılı</h2><div class="form">
         <label>Sezon adı<input id="t-sezon" value="${esc(tk.sezon)}"></label>
         <label>Okulun açılışı<input type="date" id="t-bas" value="${tk.baslangic}"></label>
@@ -353,9 +411,16 @@ function takvimCiz() {
   $app.querySelector('#r-ekle').onclick = () => { yeniden(); tk.rezerve.push({ tur: 'OTP', konum: 'son-1', saat: 2 }); takvimCiz(); };
   $app.querySelector('#g-ekle').onclick = () => { yeniden(); tk.belirliGunler.push({ hafta: pazartesi(tk.baslangic), ad: 'Belirli gün' }); takvimCiz(); };
   $app.querySelector('#geri').onclick = () => git('ayarlar');
-  $app.querySelector('#varsayilan').onclick = () => { S().takvim = null; delete S().tahmini; kaydet(); yenile(); git('ayarlar'); };
+  $app.querySelector('#varsayilan').onclick = () => { // seçili sezonun KENDİ ilk takvimine dön
+    const ilk = S().ilkTakvim || (durum.sezon === T0.sezon ? null : tahminiTakvim(T0, durum.sezon));
+    S().takvim = ilk ? { ...JSON.parse(JSON.stringify(ilk)), sezon: durum.sezon } : null;
+    if (ilk && durum.sezon !== T0.sezon) S().tahmini = true; else delete S().tahmini;
+    kaydet(); yenile(); git('ayarlar');
+  };
   $app.querySelector('#kaydet').onclick = () => {
     oku(); if (!onizle()) return;
+    const ek = takvimDogrula(tk); if (ek) { $app.querySelector('#onizle').insertAdjacentHTML('afterbegin', `<div class="uyari-kutu">Takvim kaydedilemedi: ${esc(ek)}.</div>`); return; }
+    if (durum.sezon === T0.sezon && !S().ilkTakvim) S().ilkTakvim = JSON.parse(JSON.stringify(T0)); // yeniden adlandırılsa da paketle gelene dönülebilsin
     S().takvim = tk; delete S().tahmini;
     if (tk.sezon && tk.sezon !== durum.sezon && !durum.sezonlar[tk.sezon]) { durum.sezonlar[tk.sezon] = S(); delete durum.sezonlar[durum.sezon]; durum.sezon = tk.sezon; }
     kaydet(); yenile(); git('ayarlar');
@@ -369,6 +434,7 @@ async function basla() {
   } catch (e) {
     $app.innerHTML = '<main><div class="kart ozel"><h2>Veri yüklenemedi</h2><p>İnternet bağlantısını kontrol edip yeniden açın.</p></div></main>'; return;
   }
+  yukle();
   if (!rota() && durum.favori && D(durum.favori) && !sessionStorage.getItem('plancepte.acildi')) { try { sessionStorage.setItem('plancepte.acildi', '1'); } catch (e) { /* */ } location.hash = '#s' + durum.favori; }
   cizim();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
