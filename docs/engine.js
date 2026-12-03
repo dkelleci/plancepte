@@ -20,17 +20,15 @@ export function aralikEtiketi(bas, bit, ikiHane = false) {
 
 /**
  * Takvimden Pazartesi-Pazar haftalarını üretir; tatil haftalarını da sayar (1..N).
- * Hafta, Pzt-Cum günlerinin hepsi kapalıysa (okul tarihleri dışında ya da tatil aralıklarının BİRLEŞİMİNDE) TATIL sayılır;
- * ardışık tatiller ayrı kayıt girilmiş olsa da birleşir. Okulun açılış/kapanış tarihi haftanın ortasına düşerse
- * hafta kısa haftadır (okulGunu < 5) ve kapasitesi açık okul gününe göre orantılanır. Tek günlük tatiller ve
- * bayramlar ders saatinden düşülmez (proje kararı), yalnızca rozet olur.
+ * Hafta, Pzt-Cum günlerinin hepsi tatil aralıklarının BİRLEŞİMİNDE kalıyorsa TATIL sayılır; ardışık tatiller
+ * ayrı kayıt girilmiş olsa da birleşir. Okul her zaman pazartesi açılıp cuma kapanır (sabit kural). Tek günlük
+ * tatiller ve bayramlar ders saatinden düşülmez (proje kararı), yalnızca rozet olur.
  */
 export function haftalariUret(takvim) {
   const bas = tarihCoz(takvim.baslangic);
   const bit = tarihCoz(takvim.bitis);
   const dow = (new Date(bas).getUTCDay() + 6) % 7; // Pzt=0
   let pzt = bas - dow * GUN;
-  if (dow >= 5) pzt += 7 * GUN; // açılış hafta sonuna düşerse ilk hafta bir sonraki pazartesi başlar
   const tatiller = takvim.tatiller.map((t) => ({ ...t, b: tarihCoz(t.bas), e: tarihCoz(t.bit) }));
   const gunler = (takvim.belirliGunler || []).map((g) => ({ ...g, b: tarihCoz(g.hafta) }));
   const kapali = (d) => tatiller.some((t) => d >= t.b && d <= t.e);
@@ -38,8 +36,8 @@ export function haftalariUret(takvim) {
   for (let no = 1; pzt <= bit; no++, pzt += 7 * GUN) {
     const cuma = pzt + 4 * GUN;
     const pazar = pzt + 6 * GUN;
-    let okulGunu = 0, acikGun = 0; // okulGunu: açılış-kapanış içindeki Pzt-Cum; acikGun: bunlardan tatil olmayanlar
-    for (let d = pzt; d <= cuma; d += GUN) if (d >= bas && d <= bit) { okulGunu++; if (!kapali(d)) acikGun++; }
+    let acikGun = 0; // Pzt-Cum içinde tatil olmayan günler
+    for (let d = pzt; d <= cuma; d += GUN) if (!kapali(d)) acikGun++;
     const tatilMi = acikGun === 0;
     // Haftaya değen tatil aralıklarının adları
     const adlar = [];
@@ -48,7 +46,6 @@ export function haftalariUret(takvim) {
       if (!adlar.includes(t.ad)) adlar.push(t.ad);
     }
     const rozetler = [...gunler.filter((g) => g.b === pzt).map((g) => g.ad), ...(tatilMi ? [] : adlar)];
-    if (!tatilMi && okulGunu < 5) rozetler.push(`Kısa hafta: okul ${okulGunu} gün açık`);
     haftalar.push({
       no,
       pazartesi: tarihYaz(pzt),
@@ -57,7 +54,6 @@ export function haftalariUret(takvim) {
       etiketTam: aralikEtiketi(pzt, pazar, true), // uygulama biçimi (Pzt-Paz)
       tur: tatilMi ? 'TATIL' : 'OGRETIM',
       tatilAdi: tatilMi ? (adlar.join(' + ') || 'Okul kapalı') : null,
-      okulGunu,
       rozetler,
     });
   }
@@ -106,10 +102,9 @@ export function dagit(mufredat, takvim, kaymalar = []) {
   const eslesmeyenKaymalar = kaymalar.filter((k) => !kaymaEslesir(haftalar, k));
   const kay = kaymalar.map((k) => ({ i: kaymaEslesir(haftalar, k) ? ogretim.findIndex((h) => h.pazartesi === k.pzt) : -1, saat: k.saat }))
     .filter((k) => k.i >= 0).sort((a, b) => a.i - b.i);
-  const hsHafta = (h) => (h.okulGunu >= 5 ? hs : Math.max(1, Math.round((hs * h.okulGunu) / 5))); // kısa haftada orantılı kapasite
 
   const dene = (rezerve) => {
-    const kap = ogretim.map(hsHafta);
+    const kap = ogretim.map(() => hs);
     const rz = ogretim.map(() => []);
     for (const r of rezerve) {
       const s = Math.min(r.saat, kap[r.i]);

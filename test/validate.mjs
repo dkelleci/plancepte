@@ -118,23 +118,19 @@ const kopya = (o) => JSON.parse(JSON.stringify(o));
 // 3) özel takvimlerde öğretim haftası / kapasite
 {
   const sorun = [], tk = (o) => ({ ...kopya(takvim), belirliGunler: [], ...o });
-  // okul çarşamba açılıp perşembe kapanıyor: 2 gün açık -> 11. sınıfa 6 değil 2 saat
-  let r = dagit(muf['11'], tk({ baslangic: '2026-09-16', bitis: '2026-09-17', tatiller: [], rezerve: [] }));
-  if (r.haftalar.length !== 1 || r.haftalar[0].okulGunu !== 2) sorun.push('kısa hafta: ' + r.haftalar.length);
-  if (r.haftalar[0].parcalar.reduce((a, p) => a + p.saat, 0) !== 2) sorun.push('kısa hafta kapasitesi ' + t(r.haftalar[0]));
-  if (!r.haftalar[0].rozetler.some((x) => /Kısa hafta/.test(x))) sorun.push('kısa hafta rozeti');
+  let r;
   // pazartesi-çarşamba + perşembe-cuma ayrı kayıt: hafta tamamen kapalı
   let w = haftalariUret(tk({ tatiller: [{ ad: 'A', bas: '2026-11-16', bit: '2026-11-18' }, { ad: 'B', bas: '2026-11-19', bit: '2026-11-20' }] }));
   const h46 = w.find((h) => h.pazartesi === '2026-11-16');
   if (h46.tur !== 'TATIL' || h46.tatilAdi !== 'A + B') sorun.push('birleşik tatil: ' + h46.tur + ' ' + h46.tatilAdi);
   // tek günlük tatil / bayram saati düşmez (proje kararı)
   w = haftalariUret(tk({ tatiller: [{ ad: 'Tek gün', bas: '2026-10-29', bit: '2026-10-29' }, { ad: 'Bayram', bas: '2027-05-17', bit: '2027-05-19' }] }));
-  for (const p of ['2026-10-26', '2027-05-17']) { const h = w.find((x) => x.pazartesi === p); if (h.tur !== 'OGRETIM' || h.okulGunu !== 5) sorun.push('tek günlük tatil haftası öğretim kalmalı ' + p); }
+  for (const p of ['2026-10-26', '2027-05-17']) { const h = w.find((x) => x.pazartesi === p); if (h.tur !== 'OGRETIM') sorun.push('tek günlük tatil haftası öğretim kalmalı ' + p); }
   r = dagit(muf['11'], tk({ tatiller: [{ ad: 'Tek gün', bas: '2026-10-29', bit: '2026-10-29' }] }));
   if (r.haftalar.find((h) => h.pazartesi === '2026-10-26').parcalar.reduce((a, p) => a + p.saat, 0) !== 6) sorun.push('tek günlük tatilde saat düştü');
-  // tatil, okul tarihleri dışına taşan aralık: hafta sayısı yine tutarlı
-  w = haftalariUret(tk({ baslangic: '2026-09-19' })); // cumartesi açılış: ilk hafta bir sonraki pazartesi
-  if (w[0].pazartesi !== '2026-09-21') sorun.push('hafta sonu açılış');
+  // pazartesi-salı tatil, çarşamba açılış: hafta öğretim haftası, tam saat (yeni kural yok)
+  w = haftalariUret(tk({ tatiller: [{ ad: 'Ps', bas: '2026-11-16', bit: '2026-11-17' }] }));
+  if (w.find((h) => h.pazartesi === '2026-11-16').tur !== 'OGRETIM') sorun.push('kısmi tatil haftası öğretim kalmalı');
   kontrol('özel takvim kapasitesi', sorun);
 }
 // 4) "Paketle gelene dön": sezonun kendi ilk takvimi
