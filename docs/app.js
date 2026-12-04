@@ -289,7 +289,7 @@ function ayarlarEkrani() {
       <section class="kart ayar"><h2>Yedek</h2>
         <p>Notlarınız, işlendi işaretleriniz ve sezonlarınız yalnızca bu telefonda saklanır.</p>
         <div class="dugmeler" style="justify-content:flex-start"><button class="btn ana" id="yedek">Yedeği indir</button><label class="btn" style="cursor:pointer">Yedekten dön<input id="don" type="file" accept="application/json" hidden></label></div></section>
-      <section class="kart ayar"><p>Plan Cepte 0.4 (önbellek v6) · reklamsız, çevrimdışı çalışır. Kaynak: MEB çerçeve yıllık plan taslağı ve okul planı.</p></section>
+      <section class="kart ayar"><p>Plan Cepte 0.4 (önbellek v7) · reklamsız, çevrimdışı çalışır. Kaynak: MEB çerçeve yıllık plan taslağı ve okul planı.</p></section>
     </main>`;
   $app.querySelector('#geri').onclick = () => (history.length > 1 ? history.back() : git(''));
   $app.querySelector('#tk').onclick = () => git('takvim');
@@ -389,12 +389,29 @@ function takvimCiz() {
       tk[grup][Number(i)][alan] = alan === 'hafta' && v ? pazartesi(v) : v;
     });
   };
-  const onizle = () => {
+  // Hata, hatalı alanın hemen altında gösterilir; alan vurgulanır ve gerekirse görünür alana kaydırılır.
+  const hataGoster = (alan, metin, kaydir) => {
+    $app.querySelectorAll('.alan-hata').forEach((x) => x.remove());
+    $app.querySelectorAll('.hatali').forEach((x) => { x.classList.remove('hatali'); x.removeAttribute('aria-invalid'); });
     const el = $app.querySelector('#onizle');
-    if (!tk.baslangic || !tk.bitis || tk.bitis <= tk.baslangic) { el.innerHTML = '<div class="uyari-kutu">Açılış ve kapanış tarihlerini girin (kapanış, açılıştan sonra olmalı).</div>'; return false; }
+    if (!metin) return;
+    const girdi = typeof alan === 'string' ? $app.querySelector(alan) : alan;
+    if (!girdi) { el.innerHTML = `<div class="uyari-kutu" role="alert">${esc(metin)}</div>`; return; }
+    const kutu = document.createElement('div'); kutu.className = 'uyari-kutu alan-hata'; kutu.setAttribute('role', 'alert'); kutu.textContent = metin;
+    const yer = girdi.closest('.satir') || girdi.closest('.form') || girdi.parentElement;
+    yer.insertAdjacentElement('afterend', kutu);
+    girdi.classList.add('hatali'); girdi.setAttribute('aria-invalid', 'true');
+    el.innerHTML = '<p>Önizleme, yukarıdaki hata düzeltilince görünür.</p>';
+    if (kaydir) { kutu.scrollIntoView({ behavior: 'smooth', block: 'center' }); try { girdi.focus({ preventScroll: true }); } catch (e) { /* */ } }
+  };
+  const onizle = (kaydir) => {
+    const el = $app.querySelector('#onizle');
+    hataGoster(null, null);
+    if (!tk.baslangic || !tk.bitis || tk.bitis <= tk.baslangic) { hataGoster(!tk.baslangic ? '#t-bas' : '#t-bit', 'Açılış ve kapanış tarihlerini girin (kapanış, açılıştan sonra olmalı).', kaydir); return false; }
     const akh = acilisKapanisHatasi(tk);
-    if (akh) { el.innerHTML = `<div class="uyari-kutu">${esc(akh)}</div>`; return false; }
-    if (tk.tatiller.some((t) => !t.bas || !t.bit || t.bit < t.bas)) { el.innerHTML = '<div class="uyari-kutu">Her tatilin başlangıç ve bitiş tarihi dolu olmalı; bitiş başlangıçtan önce olamaz.</div>'; return false; }
+    if (akh) { hataGoster(akh.startsWith('Okulun açılışı') ? '#t-bas' : '#t-bit', akh, kaydir); return false; }
+    const kotuTatil = tk.tatiller.findIndex((t) => !t.bas || !t.bit || t.bit < t.bas);
+    if (kotuTatil >= 0) { const alan = (n) => $app.querySelector(`[data-t="${kotuTatil}.${n}"]`); const t = tk.tatiller[kotuTatil]; hataGoster(alan(!t.bas ? 'bas' : 'bit'), 'Her tatilin başlangıç ve bitiş tarihi dolu olmalı; bitiş başlangıçtan önce olamaz.', kaydir); return false; }
     const w = haftalariUret(tk); const og = w.filter((h) => h.tur === 'OGRETIM').length;
     const satirlar = dersler().map((s) => { const o = dagit(D(s), tk, S().kayma[s] || []).ozet;
       const sorun = o.tasan > 0 ? `<b>${o.tasan} saat sığmıyor</b>` : o.bosKapasite > 0 ? `${o.bosKapasite} saat boş kalıyor` : 'tam oturuyor';
@@ -404,7 +421,7 @@ function takvimCiz() {
     return true;
   };
   onizle();
-  $app.querySelectorAll('input,select').forEach((el) => el.addEventListener('change', () => { oku(); onizle(); }));
+  $app.querySelectorAll('input,select').forEach((el) => el.addEventListener('change', () => { oku(); onizle(true); }));
   const yeniden = () => { oku(); takvimCiz(); };
   $app.querySelectorAll('[data-sil-t]').forEach((b) => b.onclick = () => { oku(); tk.tatiller.splice(Number(b.dataset.silT), 1); takvimCiz(); });
   $app.querySelectorAll('[data-sil-r]').forEach((b) => b.onclick = () => { oku(); tk.rezerve.splice(Number(b.dataset.silR), 1); takvimCiz(); });
@@ -420,8 +437,8 @@ function takvimCiz() {
     kaydet(); yenile(); git('ayarlar');
   };
   $app.querySelector('#kaydet').onclick = () => {
-    oku(); if (!onizle()) return;
-    const ek = takvimDogrula(tk); if (ek) { $app.querySelector('#onizle').insertAdjacentHTML('afterbegin', `<div class="uyari-kutu">Takvim kaydedilemedi: ${esc(ek)}.</div>`); return; }
+    oku(); if (!onizle(true)) return;
+    const ek = takvimDogrula(tk); if (ek) { hataGoster('#t-sezon', 'Takvim kaydedilemedi: ' + ek + '.', true); return; }
     if (durum.sezon === T0.sezon && !S().ilkTakvim) S().ilkTakvim = JSON.parse(JSON.stringify(T0)); // yeniden adlandırılsa da paketle gelene dönülebilsin
     S().takvim = tk; delete S().tahmini;
     if (tk.sezon && tk.sezon !== durum.sezon && !durum.sezonlar[tk.sezon]) { durum.sezonlar[tk.sezon] = S(); delete durum.sezonlar[durum.sezon]; durum.sezon = tk.sezon; }

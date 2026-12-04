@@ -127,3 +127,5 @@ dialog textarea{width:100%;min-height:140px;border:1.5px solid var(--cizgi);bord
 
 /* kısa süreli uyarı (örn. kayıt yazılamadı) */
 .bildirim{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 16px);max-width:536px;margin:0 auto;z-index:50;background:var(--bordo);color:#fff;border-radius:14px;padding:12px 14px;font-size:.92rem;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.hatali{outline:2px solid var(--bordo);outline-offset:1px}
+.alan-hata{margin:6px 0 10px}
