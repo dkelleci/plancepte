@@ -8,14 +8,17 @@ import sys, re, json, collections, docx
 def dogal(kod): return [int(x) for x in re.findall(r'\d+', kod)]
 
 def secmeli_girdisi(dosya, ders_adi, sinif):
-    """Word planından seçmeli dersin müfredat girdisini üretir. Döner: (girdi, hafta_satiri)."""
+    """Word planından seçmeli dersin müfredat girdisini üretir. Döner: (girdi, hafta_satiri, ayristirilamayan).
+    ayristirilamayan: içerik taşıyıp da kazanım kodu/saat biçimi tanınmadığı için atlanan satırlar [(satır no, metin)]."""
     t = docx.Document(dosya).tables[0]
-    kaz = collections.OrderedDict(); hafta_sayisi = 0
-    for r in t.rows[1:]:
+    kaz = collections.OrderedDict(); hafta_sayisi = 0; atlanan = []
+    for no, r in enumerate(t.rows[1:], start=2):
         c = [x.text.strip() for x in r.cells]
         m = re.match(r'(\d+(?:\.\d+)+)\.\s*(.*)', c[4], re.S)
         sm = re.match(r'(\d+)\s*saat', c[1])
-        if not (m and sm): continue
+        if not (m and sm):
+            if any(c) and not re.search(r'tatil', c[1], re.I): atlanan.append((no, ' | '.join(re.sub(r'\s+', ' ', x)[:40] for x in c if x)[:160]))
+            continue
         saat = int(sm.group(1)); kod = m.group(1)
         hafta_sayisi += 1
         if kod not in kaz:
@@ -29,4 +32,4 @@ def secmeli_girdisi(dosya, ders_adi, sinif):
         if k['unite'] not in temalar: temalar.append(k['unite'])
     girdi = dict(sinif=int(sinif), ders=ders_adi, grup='Seçmeli', program='Okul planı', haftalikSaat=2, otp=False,
                  surecEtiketi='Açıklama', kazanimlar=kazs, temalar=temalar, toplamSaat=sum(k['saat'] for k in kazs))
-    return girdi, hafta_sayisi
+    return girdi, hafta_sayisi, atlanan

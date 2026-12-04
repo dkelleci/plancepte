@@ -91,16 +91,35 @@ def main(xlsx, docx_yolu, out):
                                toplamSaat=sum(k['saat'] for k in kazs))
         ex[str(sinif)] = dict(haftalar=haftalar, tatiller=tatiller)
     sec = secmeli_yukle()
+    sorunlar = []
+    for ders_no, v in muf.items():
+        if not v['kazanimlar'] or v['toplamSaat'] <= 0:
+            sorunlar.append(f'{ders_no}. sınıf (kaynak: {xlsx}): {len(v["kazanimlar"])} kazanım, {v["toplamSaat"]} saat okunabildi')
     for anahtar, ders, sinif in SECMELI:
-        girdi, satir = sec.secmeli_girdisi(docx_yolu, ders, sinif)
+        girdi, satir, atlanan = sec.secmeli_girdisi(docx_yolu, ders, sinif)
         muf[anahtar] = girdi
         print(anahtar, 'kazanım', len(girdi['kazanimlar']), 'saat', girdi['toplamSaat'], 'hafta satırı', satir)
+        if not girdi['kazanimlar'] or girdi['toplamSaat'] <= 0:
+            ayrinti = ''.join(f'\n    satır {n}: {m}' for n, m in atlanan[:10]) or '\n    (içerikli ayrıştırılamayan satır yok; tablo boş ya da yanlış tablo olabilir)'
+            sorunlar.append(f'{sinif}. sınıf {ders} (kaynak: {docx_yolu}): {len(girdi["kazanimlar"])} kazanım, {girdi["toplamSaat"]} saat okunabildi. Ayrıştırılamayan satırlar ({len(atlanan)}):{ayrinti}')
     # hem iki dosya da okunabildi hem de beklenen dersler var: ancak o zaman yaz
     beklenen = {str(n) for n in (9, 10, 11, 12)} | {a for a, _, _ in SECMELI}
     eksik = beklenen - set(muf)
-    if eksik: raise SystemExit('Eksik ders: ' + ', '.join(sorted(eksik)))
-    json.dump(dict(surum='2026-2027', kaynak='MEB çerçeve yıllık plan taslağı ve okul planı', siniflar=muf), open(out + '/mufredat.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    json.dump(ex, open(out + '/excel-haftalar.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    if eksik: sorunlar.append('Eksik ders: ' + ', '.join(sorted(eksik)))
+    if sorunlar:
+        raise SystemExit('HATA: veri paketi yazılmadı, önceki çıktı korundu.\n  ' + '\n  '.join(sorunlar))
+    # iki çıktıyı önce geçici dosyalara yaz, ikisi de tamamsa yerlerine taşı (biri yarım kalmasın)
+    ciktilar = [(os.path.join(out, 'mufredat.json'), dict(surum='2026-2027', kaynak='MEB çerçeve yıllık plan taslağı ve okul planı', siniflar=muf)),
+                (os.path.join(out, 'excel-haftalar.json'), ex)]
+    gecici = []
+    try:
+        for yol, veri in ciktilar:
+            with open(yol + '.tmp', 'w', encoding='utf-8') as f: json.dump(veri, f, ensure_ascii=False, indent=1)
+            gecici.append(yol + '.tmp')
+        for yol, _ in ciktilar: os.replace(yol + '.tmp', yol)
+    finally:
+        for g in gecici:
+            if os.path.exists(g): os.remove(g)
     for s, v in muf.items():
         print(s, 'kazanım', len(v['kazanimlar']), 'saat', v['toplamSaat'], 'tema', len(v['temalar']), 'hafta', len(ex[s]['haftalar']) if s in ex else '-')
 

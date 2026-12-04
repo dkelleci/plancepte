@@ -15,6 +15,7 @@ Kaynak: MEB 2026-2027 çerçeve yıllık plan taslağı. Kişisel veri içermez;
 ## Kayıtlı veri (telefonda, `localStorage` anahtarı `plancepte.v2`, içindeki şema sürümü 3)
 
 - Notlar ve geride kalma (kaydırma) kayıtları haftanın **pazartesi tarihine** (`YYYY-MM-DD`) bağlıdır; takvim değişse de aynı tarihli haftada kalır. Yeni takvimde karşılığı olmayan kayıtlar silinmez, Ayarlar'da "Eşleşmeyen kayıtlar" olarak gösterilir.
-- Eski (hafta sırası anahtarlı, sürüm 2) kayıtlar ve yedekler ilk açılışta bir kez tarihe çevrilir.
+- Eski (hafta sırası anahtarlı, sürüm 2) kayıtlar ve yedekler ilk açılışta bir kez tarihe çevrilir; takvimde karşılığı olmayan eski kaydırmalar Ayarlar > “Eşleşmeyen kayıtlar” altında saklanır. Etkin sezonu içermeyen (eksik) yedekler reddedilir.
+- Veri paketi üretimi (`xlsx_to_json.py`) kazanımsız ya da 0 saatlik ders bulursa hata koduyla durur ve önceki çıktıları değiştirmez.
 - Yedekten dönerken dosya tamamen doğrulanır, ana ekran yeni veriyle denenir, yazma başarısızsa mevcut veri korunur.
 - Servis çalışanı önbelleği `plancepte-v<N>` adlıdır; yalnızca bu önekli eski önbellekler silinir. Dosya değişince `docs/sw.js` içindeki sürümü artırın.

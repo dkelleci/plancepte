@@ -135,17 +135,24 @@ export function dagit(mufredat, takvim, kaymalar = []) {
 
   let rezerve = rezerve0.map((r) => ({ ...r }));
   let sonuc = dene(rezerve);
-  let feda = 0;
-  const fedaTur = { OTP: 0, SOSYAL: 0 }; // türüne göre geri kazanılan saat
+  const yerlesenRezerv = (rz) => { // plana fiilen yerleşen rezerv saati, türe göre (kapasiteye sığmayan kısım sayılmaz)
+    const t = { OTP: 0, SOSYAL: 0 };
+    for (const hafta of rz) for (const p of hafta) t[p.tur] += p.saat;
+    return t;
+  };
+  const once = yerlesenRezerv(sonuc.rz);
   // taşan saatleri OTP (sonra sosyal etkinlik) saatlerinden karşıla
   for (const tur of ['OTP', 'SOSYAL']) {
     for (const r of rezerve.filter((x) => x.tur === tur).sort((a, b) => a.i - b.i)) {
       if (sonuc.tasan <= 0) break;
-      const al = Math.min(r.saat, sonuc.tasan);
-      r.saat -= al; feda += al; fedaTur[tur] += al;
+      r.saat -= Math.min(r.saat, sonuc.tasan);
       sonuc = dene(rezerve);
     }
   }
+  // karşılanan saat = azaltma öncesi ve sonrası fiilen yerleşen rezerv saatlerinin türe göre farkı
+  const sonra = yerlesenRezerv(sonuc.rz);
+  const fedaTur = { OTP: once.OTP - sonra.OTP, SOSYAL: once.SOSYAL - sonra.SOSYAL };
+  const feda = fedaTur.OTP + fedaTur.SOSYAL;
   const { kap, rz, erteleme, parcalar, tasan, yerlesen } = sonuc;
   let bos = 0;
   ogretim.forEach((h, i) => {
@@ -209,6 +216,15 @@ export function takvimDogrula(t) {
   return null;
 }
 
+/** Okul pazartesi açılıp cuma kapanır (sabit kural). Kurala aykırıysa hatalı alanı açıklayan mesaj, değilse null döner. */
+export function acilisKapanisHatasi(t) {
+  const gunAdi = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+  const gunu = (s) => new Date(tarihCoz(s)).getUTCDay();
+  if (tarihGecerli(t.baslangic) && gunu(t.baslangic) !== 1) return `Okulun açılışı pazartesi olmalı; girilen tarih ${gunAdi[gunu(t.baslangic)]}.`;
+  if (tarihGecerli(t.bitis) && gunu(t.bitis) !== 5) return `Okulun kapanışı cuma olmalı; girilen tarih ${gunAdi[gunu(t.bitis)]}.`;
+  return null;
+}
+
 const pazartesiOf = (s) => { const ms = tarihCoz(s); return tarihYaz(ms - ((new Date(ms).getUTCDay() + 6) % 7) * GUN); };
 
 /**
@@ -268,7 +284,7 @@ export function yedegiDogrula(j, M, T0) {
     for (const [ders, l] of Object.entries(hts(S.kayma ?? {}, 'kayma'))) {
       if (!Array.isArray(l)) hata(`“${ad}” sezonunda ${ders} kaydırmaları geçersiz.`);
       kayma[ders] = l.map((k) => {
-        const tamam = duz(k) && tamSayi(k.saat, 1, 60) && (tarihGecerli(k.pzt) || tamSayi(k.hafta, 1, 80));
+        const tamam = duz(k) && tamSayi(k.saat, 1, 60) && (tarihGecerli(k.pzt) || tamSayi(k.hafta, 1, 9999));
         if (!tamam) hata(`“${ad}” sezonunda ${ders} dersinin bir kaydırma kaydı geçersiz.`);
         return k.pzt ? { pzt: k.pzt, saat: k.saat } : { hafta: k.hafta, saat: k.saat };
       });
@@ -279,7 +295,7 @@ export function yedegiDogrula(j, M, T0) {
   }
   if (typeof d.sezon !== 'string' || !d.sezon.trim()) hata('Yedekte etkin sezon adı yok.');
   cikti.sezon = d.sezon;
-  cikti.sezonlar[d.sezon] ??= { takvim: null, tamam: {}, notlar: {}, kayma: {}, karar: {} };
+  if (!cikti.sezonlar[d.sezon]) hata(`Yedekte etkin sezon (“${d.sezon}”) için kayıt yok; yedek eksik görünüyor, yüklenmedi.`);
   if (typeof d.favori === 'string' && M.siniflar[d.favori]) cikti.favori = d.favori;
   if (duz(d.acik)) for (const [k, v] of Object.entries(d.acik)) if (typeof v === 'boolean') cikti.acik[k] = v;
   return durumuTasi(cikti, T0);
