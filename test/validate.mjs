@@ -213,21 +213,21 @@ const kopya = (o) => JSON.parse(JSON.stringify(o));
     fetch: async () => ag(), URL, Response: { error: () => yanit(0, 'hata') } };
   vm.runInNewContext(readFileSync(new URL('../docs/sw.js', import.meta.url), 'utf8'), ctx);
   // etkinleştirme: başka uygulamanın önbelleği silinmemeli, eski Plan Cepte önbelleği silinmeli
-  depo('plancepte-v1'); depo('baska-uygulama-v1'); depo('plancepte-v6');
+  depo('plancepte-v1'); depo('baska-uygulama-v1'); depo('plancepte-v7');
   let bitti; dinleyici.activate({ waitUntil: (p) => { bitti = p; } }); await bitti;
   if (depolar.has('plancepte-v1')) sorun.push('eski Plan Cepte önbelleği silinmeliydi');
   if (!depolar.has('baska-uygulama-v1')) sorun.push('başka uygulamanın önbelleği silindi');
   const iste = async (url) => { let y; dinleyici.fetch({ request: { method: 'GET', url }, respondWith: (p) => { y = p; } }); return y; };
   const url = 'https://x.test/app.js';
-  depo('plancepte-v6').set(url, yanit(200, 'önbellekten'));
+  depo('plancepte-v7').set(url, yanit(200, 'önbellekten'));
   ag = () => yanit(503, 'sunucu hatası');
   let y = await iste(url); if (y.govde !== 'önbellekten') sorun.push('503 gelince önbelleğe dönmeli: ' + y.govde);
   ag = () => { throw new Error('ağ yok'); };
   y = await iste(url); if (y.govde !== 'önbellekten') sorun.push('ağ yokken önbelleğe dönmeli');
   ag = () => yanit(503, 'sunucu hatası'); y = await iste('https://x.test/yok.js'); if (y.govde !== 'sunucu hatası') sorun.push('önbellekte yoksa ağ yanıtı iletilmeli');
   ag = () => yanit(200, 'taze'); y = await iste(url); if (y.govde !== 'taze') sorun.push('ağ sağlıklıyken taze dosya');
-  if (depo('plancepte-v6').get(url).govde !== 'taze') sorun.push('başarılı yanıt önbelleğe yazılmalı');
-  ag = () => yanit(503, 'hata'); await iste(url); if (depo('plancepte-v6').get(url).govde === 'hata') sorun.push('başarısız yanıt önbelleğe yazılmamalı');
+  if (depo('plancepte-v7').get(url).govde !== 'taze') sorun.push('başarılı yanıt önbelleğe yazılmalı');
+  ag = () => yanit(503, 'hata'); await iste(url); if (depo('plancepte-v7').get(url).govde === 'hata') sorun.push('başarısız yanıt önbelleğe yazılmamalı');
   kontrol('servis çalışanı', sorun);
 }
 process.exit(hata ? 1 : 0);
