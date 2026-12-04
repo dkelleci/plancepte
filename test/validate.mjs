@@ -1,7 +1,7 @@
 // Dağıtım motoru çıktısını MEB Excel'indeki haftalık dağılımla hücre hücre karşılaştırır.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { dagit, haftalariUret, kaymaEslesir, tahminiTakvim, sezonTakvimi, takvimDogrula, yedegiDogrula, durumuTasi } from '../docs/engine.js';
+import { acilisKapanisHatasi, dagit, haftalariUret, kaymaEslesir, tahminiTakvim, sezonTakvimi, takvimDogrula, yedegiDogrula, durumuTasi } from '../docs/engine.js';
 const oku = (f) => JSON.parse(readFileSync(new URL('../docs/data/' + f, import.meta.url)));
 const muf = oku('mufredat.json').siniflar, ex = oku('excel-haftalar.json'), takvim = oku('takvim-2026-2027.json');
 let hata = 0;
@@ -78,6 +78,23 @@ const kopya = (o) => JSON.parse(JSON.stringify(o));
 {
   const sorun = [];
   const d = { v: 2, favori: null, sezon: '2026-2027', acik: {}, sezonlar: { '2026-2027': { takvim: null, tamam: {}, notlar: { 11: { 12: 'Not A', 99: 'Eski' } }, kayma: { 11: [{ hafta: 12, saat: 6 }, { hafta: 90, saat: 2 }] }, karar: {} } } };
+  // açılışta olduğu gibi doğrulama aşamasından geçirilir (yukle -> yedegiDogrula); 90. hafta bütün taşımayı engellememeli
+  const M0 = { siniflar: muf };
+  let T;
+  try { T = yedegiDogrula({ durum: JSON.parse(JSON.stringify(d)) }, M0, takvim); } catch (e) { sorun.push('v2 kaydı doğrulamadan geçmedi: ' + e.message); T = null; }
+  if (T) {
+    const ST = T.sezonlar['2026-2027'];
+    if (T.v !== 3 || ST.notlar[11]['2026-11-30'] !== 'Not A' || ST.kayma[11][0].pzt !== '2026-11-30') sorun.push('doğrulama yolunda geçerli kayıtlar taşınmadı');
+    if (ST.kayma[11][1].hafta !== 90) sorun.push('90. hafta kaydırması saklanmalı');
+    // taşınmış kaydın yeniden yüklenmesi (uygulama tekrar açıldığında)
+    try { const T2 = yedegiDogrula({ durum: JSON.parse(JSON.stringify(T)) }, M0, takvim); if (JSON.stringify(T2) !== JSON.stringify(T)) sorun.push('yeniden yükleme değişti'); } catch (e) { sorun.push('taşınmış kayıt yeniden yüklenemedi: ' + e.message); }
+    const ds = dagit(muf[11], sezonTakvimi('2026-2027', ST, takvim), ST.kayma[11]);
+    if (ds.ozet.eslesmeyenKaymalar.length !== 1 || ds.ozet.eslesmeyenKaymalar[0].hafta !== 90) sorun.push('90. hafta eşleşmeyen kayıt olarak bildirilmeli');
+  }
+  for (const hafta of [0, -3, 1.5]) {
+    const kotuKayit = { durum: { v: 2, sezon: 'a', sezonlar: { a: { kayma: { 11: [{ hafta, saat: 2 }] } } } } };
+    try { yedegiDogrula(kotuKayit, M0, takvim); sorun.push(`hafta ${hafta} reddedilmeliydi`); } catch { /* beklenen */ }
+  }
   durumuTasi(d, takvim);
   const S = d.sezonlar['2026-2027'];
   if (d.v !== 3) sorun.push('sürüm');
@@ -102,6 +119,7 @@ const kopya = (o) => JSON.parse(JSON.stringify(o));
     'not anahtarı': () => { const j = iyi(); j.durum.sezonlar['2026-2027'].notlar[11].abc = 'x'; return j; },
     'kayma saat': () => { const j = iyi(); j.durum.sezonlar['2026-2027'].kayma[11][0].saat = -3; return j; },
     'kayma tarih': () => { const j = iyi(); j.durum.sezonlar['2026-2027'].kayma[11][0] = { saat: 2 }; return j; },
+    'etkin sezon kaydı yok': () => { const j = iyi(); j.durum.sezon = '2027-2028'; return j; },
     'ileri sürüm': () => { const j = iyi(); j.durum.v = 99; return j; },
     '__proto__': () => JSON.parse('{"durum":{"v":3,"sezon":"a","sezonlar":{"a":{"notlar":{"__proto__":{"x":"y"}}}}}}'),
   };
@@ -151,6 +169,23 @@ const kopya = (o) => JSON.parse(JSON.stringify(o));
   const o0 = dagit(muf['11'], takvim).ozet; if (o0.rezervdenKarsilanan !== 0) sorun.push('kaydırma yokken rezerv kullanılmamalı');
   kontrol('kaydırma özeti türleri', sorun);
 }
+// 8) çakışan rezervler: karşılanan saat fiilen yerleşen rezerv farkından hesaplanır
+{
+  const sorun = [], t2 = { ...kopya(takvim), rezerve: [...kopya(takvim).rezerve, { tur: 'SOSYAL', konum: 'son', saat: 6 }] };
+  const o = dagit(muf['12'], t2, [{ pzt: '2026-11-30', saat: 6 }]).ozet;
+  if (o.rezervdenTur.SOSYAL !== 6 || o.rezervdenTur.OTP !== 0 || o.rezervdenKarsilanan !== 6) sorun.push('12 (çakışan sosyal etkinlik): ' + JSON.stringify(o.rezervdenTur) + ' ' + o.rezervdenKarsilanan);
+  kontrol('çakışan rezerv özeti', sorun);
+}
+// 9) açılış pazartesi, kapanış cuma olmalı
+{
+  const sorun = [];
+  if (acilisKapanisHatasi(takvim)) sorun.push('paketle gelen takvim geçerli olmalı: ' + acilisKapanisHatasi(takvim));
+  const bas = acilisKapanisHatasi({ ...kopya(takvim), baslangic: '2026-09-16', bitis: '2027-06-25' });
+  if (!bas || !/açılış/i.test(bas) || !/Çarşamba/.test(bas)) sorun.push('çarşamba açılışı reddedilmeli: ' + bas);
+  const bit = acilisKapanisHatasi({ ...kopya(takvim), bitis: '2027-06-24' });
+  if (!bit || !/kapanış/i.test(bit) || !/Perşembe/.test(bit)) sorun.push('perşembe kapanışı reddedilmeli: ' + bit);
+  kontrol('açılış pazartesi, kapanış cuma', sorun);
+}
 // 6) veri paketi: beklenen dersler (Excel'den 9-12 + okul planından seçmeli) birlikte bulunmalı
 {
   const sorun = [], beklenen = { '9': ['Zorunlu', 206], '10': ['Zorunlu', 206], '11': ['Zorunlu', 206], '12': ['Zorunlu', 216], '12u': ['Seçmeli', 72] };
@@ -178,21 +213,21 @@ const kopya = (o) => JSON.parse(JSON.stringify(o));
     fetch: async () => ag(), URL, Response: { error: () => yanit(0, 'hata') } };
   vm.runInNewContext(readFileSync(new URL('../docs/sw.js', import.meta.url), 'utf8'), ctx);
   // etkinleştirme: başka uygulamanın önbelleği silinmemeli, eski Plan Cepte önbelleği silinmeli
-  depo('plancepte-v1'); depo('baska-uygulama-v1'); depo('plancepte-v5');
+  depo('plancepte-v1'); depo('baska-uygulama-v1'); depo('plancepte-v6');
   let bitti; dinleyici.activate({ waitUntil: (p) => { bitti = p; } }); await bitti;
   if (depolar.has('plancepte-v1')) sorun.push('eski Plan Cepte önbelleği silinmeliydi');
   if (!depolar.has('baska-uygulama-v1')) sorun.push('başka uygulamanın önbelleği silindi');
   const iste = async (url) => { let y; dinleyici.fetch({ request: { method: 'GET', url }, respondWith: (p) => { y = p; } }); return y; };
   const url = 'https://x.test/app.js';
-  depo('plancepte-v5').set(url, yanit(200, 'önbellekten'));
+  depo('plancepte-v6').set(url, yanit(200, 'önbellekten'));
   ag = () => yanit(503, 'sunucu hatası');
   let y = await iste(url); if (y.govde !== 'önbellekten') sorun.push('503 gelince önbelleğe dönmeli: ' + y.govde);
   ag = () => { throw new Error('ağ yok'); };
   y = await iste(url); if (y.govde !== 'önbellekten') sorun.push('ağ yokken önbelleğe dönmeli');
   ag = () => yanit(503, 'sunucu hatası'); y = await iste('https://x.test/yok.js'); if (y.govde !== 'sunucu hatası') sorun.push('önbellekte yoksa ağ yanıtı iletilmeli');
   ag = () => yanit(200, 'taze'); y = await iste(url); if (y.govde !== 'taze') sorun.push('ağ sağlıklıyken taze dosya');
-  if (depo('plancepte-v5').get(url).govde !== 'taze') sorun.push('başarılı yanıt önbelleğe yazılmalı');
-  ag = () => yanit(503, 'hata'); await iste(url); if (depo('plancepte-v5').get(url).govde === 'hata') sorun.push('başarısız yanıt önbelleğe yazılmamalı');
+  if (depo('plancepte-v6').get(url).govde !== 'taze') sorun.push('başarılı yanıt önbelleğe yazılmalı');
+  ag = () => yanit(503, 'hata'); await iste(url); if (depo('plancepte-v6').get(url).govde === 'hata') sorun.push('başarısız yanıt önbelleğe yazılmamalı');
   kontrol('servis çalışanı', sorun);
 }
 process.exit(hata ? 1 : 0);

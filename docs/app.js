@@ -1,4 +1,4 @@
-import { dagit, tarihCoz, tarihYaz, haftalariUret, kaymaEslesir, sezonTakvimi, tahminiTakvim, takvimDogrula, yedegiDogrula, durumuTasi, DURUM_SURUMU } from './engine.js';
+import { acilisKapanisHatasi, dagit, tarihCoz, tarihYaz, haftalariUret, kaymaEslesir, sezonTakvimi, tahminiTakvim, takvimDogrula, yedegiDogrula, durumuTasi, DURUM_SURUMU } from './engine.js';
 
 const $app = document.getElementById('app');
 const KEY = 'plancepte.v2', ESKI_KEY = 'plancepte.v1';
@@ -289,7 +289,7 @@ function ayarlarEkrani() {
       <section class="kart ayar"><h2>Yedek</h2>
         <p>Notlarınız, işlendi işaretleriniz ve sezonlarınız yalnızca bu telefonda saklanır.</p>
         <div class="dugmeler" style="justify-content:flex-start"><button class="btn ana" id="yedek">Yedeği indir</button><label class="btn" style="cursor:pointer">Yedekten dön<input id="don" type="file" accept="application/json" hidden></label></div></section>
-      <section class="kart ayar"><p>Plan Cepte 0.4 (önbellek v5) · reklamsız, çevrimdışı çalışır. Kaynak: MEB çerçeve yıllık plan taslağı ve okul planı.</p></section>
+      <section class="kart ayar"><p>Plan Cepte 0.4 (önbellek v6) · reklamsız, çevrimdışı çalışır. Kaynak: MEB çerçeve yıllık plan taslağı ve okul planı.</p></section>
     </main>`;
   $app.querySelector('#geri').onclick = () => (history.length > 1 ? history.back() : git(''));
   $app.querySelector('#tk').onclick = () => git('takvim');
@@ -392,6 +392,8 @@ function takvimCiz() {
   const onizle = () => {
     const el = $app.querySelector('#onizle');
     if (!tk.baslangic || !tk.bitis || tk.bitis <= tk.baslangic) { el.innerHTML = '<div class="uyari-kutu">Açılış ve kapanış tarihlerini girin (kapanış, açılıştan sonra olmalı).</div>'; return false; }
+    const akh = acilisKapanisHatasi(tk);
+    if (akh) { el.innerHTML = `<div class="uyari-kutu">${esc(akh)}</div>`; return false; }
     if (tk.tatiller.some((t) => !t.bas || !t.bit || t.bit < t.bas)) { el.innerHTML = '<div class="uyari-kutu">Her tatilin başlangıç ve bitiş tarihi dolu olmalı; bitiş başlangıçtan önce olamaz.</div>'; return false; }
     const w = haftalariUret(tk); const og = w.filter((h) => h.tur === 'OGRETIM').length;
     const satirlar = dersler().map((s) => { const o = dagit(D(s), tk, S().kayma[s] || []).ozet;
