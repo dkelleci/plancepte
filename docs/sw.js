@@ -1,8 +1,9 @@
 // Çevrimdışı çalışma: uygulama kabuğu ve veri paketi önbelleğe alınır (önce önbellek, arkada güncelle).
 const ONEK = 'plancepte-v'; // yalnızca bu önekli önbellekler Plan Cepte'nindir; aynı alan adındaki başka uygulamalarınkine dokunulmaz
-const SURUM = ONEK + '7';
+const SURUM = ONEK + '8';
 const DOSYALAR = ['./', 'index.html', 'style.css', 'app.js', 'engine.js', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
+  'img/dk-fikir-yatay-kucuk-saydam-acik-zemin-icin.svg', 'img/dk-fikir-yatay-kucuk-saydam-koyu-zemin-icin.svg',
   'data/mufredat.json', 'data/takvim-2026-2027.json'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SURUM).then((c) => c.addAll(DOSYALAR)).then(() => self.skipWaiting()));
