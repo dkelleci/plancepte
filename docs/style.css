@@ -132,7 +132,7 @@ dialog textarea{width:100%;min-height:140px;border:1.5px solid var(--cizgi);bord
 
 /* sayfa sonu imzası: açık/koyu logo uygulamanın tema ayarına göre seçilir */
 .imza{max-width:560px;margin:0 auto;padding:18px 0 calc(env(safe-area-inset-bottom) + 90px);display:flex;justify-content:center}
-.imza img{display:block;width:160px;height:72px;max-width:100%}
+.imza img{display:block;width:107px;height:48px;max-width:100%}
 .imza-koyu{display:none!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .imza-acik{display:none!important}:root:not([data-theme="light"]) .imza-koyu{display:block!important}}
 :root[data-theme="dark"] .imza-acik{display:none!important}
