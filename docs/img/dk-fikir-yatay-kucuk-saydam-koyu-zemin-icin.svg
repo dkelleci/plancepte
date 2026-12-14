@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="107 56 1263 570" width="1263" height="570">
+<title>DK Fikir — İç saha 26/27</title>
+<defs><linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243E64"/><stop offset="1" stop-color="#0A0F22"/></linearGradient>
+<linearGradient id="d" gradientUnits="userSpaceOnUse" x1="199" y1="345" x2="526" y2="640"><stop offset="0" stop-color="#F6EAA8"/><stop offset=".5" stop-color="#E8D782"/><stop offset="1" stop-color="#D9B85E"/></linearGradient>
+<linearGradient id="k" gradientUnits="userSpaceOnUse" x1="543" y1="430" x2="821" y2="560"><stop offset="0" stop-color="#F6EAA8"/><stop offset=".5" stop-color="#E8D782"/><stop offset="1" stop-color="#D9B85E"/></linearGradient></defs>
+<g transform="translate(147 96) scale(.600490196) translate(-104 -104)"><g id="dk-isaret"><rect x="104" y="104" width="816" height="816" rx="150" fill="url(#panel)"/><rect x="117" y="117" width="790" height="790" rx="137" fill="none" stroke="#C2386F" stroke-width="26"/>
+<path id="D" d="M242.5 508V639.5H354.5A127.5 127.5 0 0 0 354.5 384.5H243" stroke="url(#d)" fill="none" stroke-width="87" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="K" d="M586.5 384.5V639.5M777.5 384.5L586.5 575.5M649.5 511.5L777.5 639.5" stroke="url(#k)" fill="none" stroke-width="87" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<path id="fikir" d="M829 252H723V432M723 340H803M905 306V432M988 252V432M1080 306L988 398M1017 369L1080 432M1163 306V432M1246 306V432M1246 372C1246 330 1269 306 1304 306" stroke="#C9C6A8" fill="none" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="nokta-1" d="M905 237.5v1" stroke="#3D8BFF" fill="none" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="nokta-2" d="M1163 237.5v1" stroke="#FF2E6E" fill="none" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

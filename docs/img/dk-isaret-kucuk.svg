@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>DK Fikir işareti — İç saha 26/27 (küçük boy)</title>
+<defs><linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243E64"/><stop offset="1" stop-color="#0A0F22"/></linearGradient>
+<linearGradient id="d" gradientUnits="userSpaceOnUse" x1="199" y1="345" x2="526" y2="640"><stop offset="0" stop-color="#F6EAA8"/><stop offset=".5" stop-color="#E8D782"/><stop offset="1" stop-color="#D9B85E"/></linearGradient>
+<linearGradient id="k" gradientUnits="userSpaceOnUse" x1="543" y1="430" x2="821" y2="560"><stop offset="0" stop-color="#F6EAA8"/><stop offset=".5" stop-color="#E8D782"/><stop offset="1" stop-color="#D9B85E"/></linearGradient></defs>
+<g id="dk-isaret"><rect x="104" y="104" width="816" height="816" rx="150" fill="url(#panel)"/><rect x="117" y="117" width="790" height="790" rx="137" fill="none" stroke="#C2386F" stroke-width="26"/>
+<path id="D" d="M242.5 508V639.5H354.5A127.5 127.5 0 0 0 354.5 384.5H243" stroke="url(#d)" fill="none" stroke-width="87" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="K" d="M586.5 384.5V639.5M777.5 384.5L586.5 575.5M649.5 511.5L777.5 639.5" stroke="url(#k)" fill="none" stroke-width="87" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
